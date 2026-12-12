@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YANKI team | TEDÜ Yüz Yüze Dinleme & Yankı Merkezi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* YANKI Team Authentic Brand Palette */
+            --yanki-blue: #2B4C9B;
+            --yanki-blue-deep: #213C7E;
+            --yanki-navy: #0F213E;
+            --yanki-burgundy: #6D1D17;
+            --yanki-burgundy-hover: #561510;
+            --yanki-cream: #FAF8F5;
+            --yanki-paper: #FFFFFF;
+            --yanki-border: #E5E0D8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--yanki-cream);
+            color: var(--yanki-navy);
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-serif-italic {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+        }
+
+        /* Textured Cobalt Blue Poster Canvas (Inspired by "MEET THE YANKI TEAM" post) */
+        .yanki-poster-bg {
+            background-color: var(--yanki-blue);
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(90deg, rgba(15,33,62,0.08) 0px, rgba(15,33,62,0.08) 1px, transparent 1px, transparent 4px),
+                radial-gradient(circle at 88% 15%, rgba(109, 29, 23, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(15, 33, 62, 0.35) 0%, transparent 50%);
+        }
+
+        /* Subtle Warm Paper Texture for Cream Sections */
+        .yanki-paper-dots {
+            background-image: radial-gradient(rgba(43, 76, 155, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Primary Burgundy CTA Button */
+        .btn-burgundy {
+            background-color: var(--yanki-burgundy);
+            color: #FFFFFF;
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-burgundy:hover {
+            background-color: var(--yanki-burgundy-hover);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 12px 24px -6px rgba(109, 29, 23, 0.45);
+        }
+
+        /* Navy Button */
+        .btn-navy {
+            background-color: var(--yanki-navy);
+            color: #FFFFFF;
+            transition: all 0.2s ease;
+        }
+
+        .btn-navy:hover {
+            background-color: #19345E;
+            transform: translateY(-1px);
+        }
+
+        /* Echo Ripple Animations */
+        @keyframes echoWaveExpand {
+            0% {
+                transform: scale(0.85);
+                opacity: 0.75;
+            }
+            100% {
+                transform: scale(2.1);
+                opacity: 0;
+            }
+        }
+
+        .echo-ring {
+            animation: echoWaveExpand 2.8s infinite cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .echo-ring-delay {
+            animation: echoWaveExpand 2.8s infinite cubic-bezier(0.16, 1, 0.3, 1) 1.1s;
+        }
+
+        /* Click Ripple Burst on "Yankıla" Buttons */
+        @keyframes clickEchoBurst {
+            0% {
+                box-shadow: 0 0 0 0 rgba(109, 29, 23, 0.55), 0 0 0 0 rgba(43, 76, 155, 0.35);
+            }
+            100% {
+                box-shadow: 0 0 0 14px rgba(109, 29, 23, 0), 0 0 0 26px rgba(43, 76, 155, 0);
+            }
+        }
+
+        .echo-burst {
+            animation: clickEchoBurst 0.65s ease-out;
+        }
+
+        @keyframes floatStar {
+            0%, 100% { transform: rotate(-6deg) scale(1); }
+            50% { transform: rotate(4deg) scale(1.06); }
+        }
+
+        .sketch-star-float {
+            animation: floatStar 5s ease-in-out infinite;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#6D1D17] selection:text-white">
+
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 border-b border-[#E5E0D8] bg-[#FAF8F5]/95 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
+            
+            <!-- Exact YANKI team Vector Badge Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <svg class="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="YANKI team Logo">
+                        <!-- Outer Soft Ring & Crisp Circle -->
+                        <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+                        <circle cx="60" cy="60" r="51" fill="#FAF8F5" stroke="#0F213E" stroke-width="2.4"/>
+                        
+                        <!-- 4 Concentric Echo Arcs on Left (#6D1D17) -->
+                        <path d="M23 36C14 48 14 72 23 84" stroke="#6D1D17" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+                        <path d="M27 39C19 50 19 70 27 81" stroke="#6D1D17" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+                        <path d="M31 42C24 51 24 69 31 78" stroke="#6D1D17" stroke-width="1.9" stroke-linecap="round" opacity="0.9"/>
+                        <path d="M35 45C29 53 29 67 35 75" stroke="#6D1D17" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- Bold "YANKI" Wordmark (#0F213E) -->
+                        <text x="38" y="62" fill="#0F213E" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="19.5" letter-spacing="0.4">YANKI</text>
+
+                        <!-- Sweeping Burgundy Swoosh (#6D1D17) -->
+                        <path d="M38 66C52 77 76 62 98 69C102 70.5 104 73 103 76C101 72 95 71 86 72C68 74 47 83 38 66Z" fill="#6D1D17"/>
+
+                        <!-- Italic Serif "team" tucked under right swoosh (#0F213E) -->
+                        <text x="74" y="83" fill="#0F213E" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="13.5">team</text>
+                    </svg>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-display text-lg font-extrabold tracking-tight text-[#0F213E]">YANKI</span>
+                        <span class="font-serif-italic text-base font-bold text-[#6D1D17]">team</span>
+                        <span class="ml-1 rounded-full bg-[#2B4C9B] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">TEDÜ</span>
+                    </div>
+                    <p class="text-[11px] font-medium text-[#0F213E]/70 hidden sm:block" data-i18n="navSubtitle">
+                        Form doldurma, gel bir çay içelim!
+                    </p>
+                </div>
+            </a>
+
+            <!-- Warm Friendly Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-[#0F213E]/80">
+                <a href="#neredeyiz" class="hover:text-[#6D1D17] transition-colors" data-i18n="navWhere">Şu An Neredeyiz?</a>
+                <a href="#saha-yankilari" class="hover:text-[#6D1D17] transition-colors" data-i18n="navEchoes">Saha Yankıları</a>
+                <a href="#kampus-noktalari" class="hover:text-[#6D1D17] transition-colors" data-i18n="navSpots">Kampüs Haritası</a>
+                <a href="#sozumuz" class="hover:text-[#6D1D17] transition-colors" data-i18n="navPromise">Sözümüz</a>
+            </nav>
+
+            <!-- Right Actions: Instagram & TR/EN Toggle -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://www.instagram.com/yankitedu" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] hover:border-[#6D1D17] hover:text-[#6D1D17] transition-all">
+                    <svg class="h-3.5 w-3.5 text-[#6D1D17]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    <span>@yankitedu</span>
+                </a>
+
+                <!-- Instant TR / EN Switcher -->
+                <button id="langToggle" onclick="toggleLanguage()" class="flex items-center gap-1.5 rounded-full border-2 border-[#0F213E] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0F213E] shadow-sm hover:bg-[#0F213E] hover:text-white active:scale-95 transition-all cursor-pointer">
+                    <span id="langBadgeTR" class="text-[#6D1D17] underline decoration-2 underline-offset-2">TR</span>
+                    <span class="opacity-40">/</span>
+                    <span id="langBadgeEN" class="opacity-60">EN</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION (COBALT POSTER + HAND-DRAWN STARS + ECHO RIPPLES) ==================== -->
+    <section id="neredeyiz" class="yanki-poster-bg relative overflow-hidden text-white pt-10 pb-16 sm:pt-16 sm:pb-24">
+        
+        <!-- Hand-Drawn Sketchy 7-Point Burgundy Star (Top Right - matching IG post) -->
+        <svg class="sketch-star-float pointer-events-none absolute -top-6 -right-6 h-36 w-36 sm:h-48 sm:w-48 text-[#6D1D17] opacity-95" viewBox="0 0 140 140" fill="currentColor" aria-hidden="true">
+            <path d="M72 8 L83 48 L128 32 L95 66 L132 95 L87 86 L92 132 L68 93 L34 126 L53 83 L10 85 L49 62 L22 25 L63 49 Z" stroke="#4A110D" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Sketch lines inside star -->
+            <path d="M68 24 L72 95 M36 52 L105 78 M42 102 L98 42" stroke="#8C2922" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Hand-Drawn Sketchy Burgundy Star (Bottom Left - matching IG post) -->
+        <svg class="pointer-events-none absolute bottom-4 left-3 h-20 w-20 sm:h-28 sm:w-28 text-[#6D1D17] opacity-90" viewBox="0 0 140 140" fill="currentColor" aria-hidden="true">
+            <path d="M70 10 L82 50 L125 35 L92 67 L128 96 L85 86 L89 130 L67 92 L32 122 L52 81 L12 82 L50 60 L25 24 L64 49 Z"/>
+        </svg>
+
+        <!-- Subtle Concentric Echo Wave Trails in Background -->
+        <svg class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] opacity-15" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+            <circle cx="400" cy="400" r="180" stroke="#FAF8F5" stroke-width="1.5" stroke-dasharray="10 8"/>
+            <circle cx="400" cy="400" r="270" stroke="#FAF8F5" stroke-width="1.2"/>
+            <circle cx="400" cy="400" r="360" stroke="#FAF8F5" stroke-width="1" stroke-dasharray="16 12"/>
+        </svg>
+
+        <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+                
+                <!-- Left Column: Warm, Conversational Student Manifesto -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0F213E]/60 px-4 py-1.5 text-xs font-bold tracking-wide text-[#FAF8F5] shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="echo-ring absolute inline-flex h-full w-full rounded-full bg-[#FAF8F5]"></span>
+                            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FAF8F5]"></span>
+                        </span>
+                        <span data-i18n="heroPill">TEDÜ Öğrenci Konseyi Aday Ekibi • @yankitedu</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl text-white">
+                        <span data-i18n="heroTitleLine1">Form doldurup bekleme,</span>
+                        <span class="block mt-1">
+                            <span class="inline-block rounded-xl bg-[#6D1D17] px-3 py-1 text-white shadow-md -rotate-1" data-i18n="heroTitleHighlight">“YANKI”</span>
+                            <span data-i18n="heroTitleLine2"> masasına gel!</span>
+                        </span>
+                    </h1>
+
+                    <p class="max-w-xl text-base leading-relaxed text-white/90 sm:text-lg font-medium" data-i18n="heroDesc">
+                        En iyi fikirler ve gerçek çözümler çay-kahve eşliğinde yüz yüze konuşunca ortaya çıkıyor. Kampüsteyiz, masamıza uğra; aklındakileri içtenlikle dinleyelim, birlikte çözelim.
+                    </p>
+
+                    <!-- Two Friendly Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                        <button onclick="openModal('meetupModal')" class="btn-burgundy flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold shadow-xl cursor-pointer">
+                            <span>☕</span>
+                            <span data-i18n="ctaComeToTable">Masaya Gel / Kahve İçelim</span>
+                        </button>
+
+                        <button onclick="openModal('visitMeModal')" class="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-white/80 bg-white/10 px-6 py-4 text-sm sm:text-base font-extrabold text-white backdrop-blur-sm hover:bg-white hover:text-[#0F213E] transition-all cursor-pointer">
+                            <span>👋</span>
+                            <span data-i18n="ctaVisitMe">Gelemiyorsan Biz Sana Uğrayalım</span>
+                        </button>
+                    </div>
+
+                    <!-- Friendly Field Proof Strip -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4">
+                        <div class="rounded-2xl bg-[#0F213E]/55 border border-white/15 p-3.5 sm:p-4">
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white" id="statTalks">164</div>
+                            <div class="text-xs sm:text-sm font-medium text-white/80" data-i18n="statTalksLabel">Yüz Yüze Sohbet</div>
+                        </div>
+                        <div class="rounded-2xl bg-[#0F213E]/55 border border-white/15 p-3.5 sm:p-4">
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white" id="statEchoes">312</div>
+                            <div class="text-xs sm:text-sm font-medium text-white/80" data-i18n="statEchoesLabel">Kampüs Yankısı</div>
+                        </div>
+                        <div class="rounded-2xl bg-[#0F213E]/55 border border-white/15 p-3.5 sm:p-4">
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">5 / 5</div>
+                            <div class="text-xs sm:text-sm font-medium text-white/80" data-i18n="statFacultiesLabel">Fakülte Turu</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live "Şu An Kampüste Neredeyiz?" Card with Echo Waves -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl border-2 border-white/25 bg-[#FAF8F5] p-6 sm:p-7 text-[#0F213E] shadow-2xl">
+                        
+                        <!-- Decorative Echo Arcs Top Right of Card -->
+                        <svg class="pointer-events-none absolute top-4 right-4 h-14 w-14 text-[#6D1D17]/20" viewBox="0 0 60 60" fill="none">
+                            <path d="M15 10 C35 15, 45 25, 50 45" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M22 6 C42 12, 52 22, 56 42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M8 16 C28 21, 38 31, 43 51" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+
+                        <!-- Top Live Badge -->
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-[#E5E0D8]">
+                            <div class="flex items-center gap-2.5">
+                                <span class="relative flex h-3.5 w-3.5">
+                                    <span class="echo-ring absolute inline-flex h-full w-full rounded-full bg-[#6D1D17]"></span>
+                                    <span class="echo-ring-delay absolute inline-flex h-full w-full rounded-full bg-[#2B4C9B]"></span>
+                                    <span class="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#6D1D17]"></span>
+                                </span>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#6D1D17]" data-i18n="radarLiveTag">
+                                    ŞU AN KAMPÜSTEYİZ
+                                </span>
+                            </div>
+                            <span class="rounded-full bg-[#2B4C9B]/10 px-3 py-1 text-xs font-bold text-[#2B4C9B]" id="radarTimeSlot">
+                                12:30 – 17:30
+                            </span>
+                        </div>
+
+                        <!-- Active Location Details -->
+                        <div class="py-5 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">📍</span>
+                                <h2 class="font-display text-2xl font-extrabold text-[#0F213E]" id="radarSpotTitle">
+                                    D Blok Giriş
+                                </h2>
+                            </div>
+                            <p class="text-sm text-[#0F213E]/80 leading-relaxed font-medium" id="radarSpotDesc">
+                                Termosta sıcak çayımız ve not defterlerimiz hazır! Ders arası 5 dakikanı ayır, fakültende neleri değiştirebileceğimizi beraber konuşalım.
+                            </p>
+
+                            <!-- Friendly Team Presence -->
+                            <div class="flex items-center justify-between rounded-2xl bg-white border border-[#E5E0D8] p-3 mt-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="flex -space-x-2">
+                                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#2B4C9B] text-xs font-extrabold text-white ring-2 ring-white">EY</span>
+                                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#6D1D17] text-xs font-extrabold text-white ring-2 ring-white">ZK</span>
+                                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0F213E] text-xs font-extrabold text-white ring-2 ring-white">MC</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-extrabold text-[#0F213E]" data-i18n="radarTeamText">3 ekip arkadaşımız masada</p>
+                                        <p class="text-[11px] text-[#6D1D17] font-semibold" id="radarTreatText">☕ Çay & kurabiye bizden</p>
+                                    </div>
+                                </div>
+                                <button onclick="openModal('meetupModal')" class="rounded-xl bg-[#0F213E] px-3 py-2 text-xs font-bold text-white hover:bg-[#6D1D17] transition-colors cursor-pointer" data-i18n="radarQuickBtn">
+                                    Geliyorum!
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Campus Spot Switcher -->
+                        <div class="pt-2 border-t border-[#E5E0D8]">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-[#0F213E]/60 mb-2" data-i18n="radarSwitchHint">
+                                Bugünkü Diğer Duraklarımızı Gör:
+                            </p>
+                            <div class="grid grid-cols-2 gap-2" id="radarSpotButtons">
+                                <button onclick="selectRadarSpot(0)" class="radar-spot-btn rounded-xl bg-[#2B4C9B] px-3 py-2 text-left text-xs font-bold text-white transition-all cursor-pointer">
+                                    📍 D Blok Giriş
+                                </button>
+                                <button onclick="selectRadarSpot(1)" class="radar-spot-btn rounded-xl bg-white border border-[#E5E0D8] px-3 py-2 text-left text-xs font-bold text-[#0F213E] hover:border-[#2B4C9B] transition-all cursor-pointer">
+                                    📚 Kütüphane Önü
+                                </button>
+                                <button onclick="selectRadarSpot(2)" class="radar-spot-btn rounded-xl bg-white border border-[#E5E0D8] px-3 py-2 text-left text-xs font-bold text-[#0F213E] hover:border-[#2B4C9B] transition-all cursor-pointer">
+                                    🏛️ Ahmet Ersan Fuaye
+                                </button>
+                                <button onclick="selectRadarSpot(3)" class="radar-spot-btn rounded-xl bg-white border border-[#E5E0D8] px-3 py-2 text-left text-xs font-bold text-[#0F213E] hover:border-[#2B4C9B] transition-all cursor-pointer">
+                                    🌿 Çim Amfi
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SAHA YANKILARI (LIVE ECHO WALL) ==================== -->
+    <section id="saha-yankilari" class="yanki-paper-dots py-14 sm:py-20 relative overflow-hidden">
+        
+        <!-- Decorative Echo Arc Divider -->
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-[#6D1D17]/10 px-3.5 py-1 text-xs font-extrabold text-[#6D1D17]">
+                        <span>🔊</span>
+                        <span data-i18n="echoBadge">Kampüsten Gerçek Sohbet Notları</span>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SAHA YANKILARI (LIVE ECHO WALL) ==================== -->
+    <section id="saha-yankilari" class="yanki-paper-dots py-14 sm:py-20 relative overflow-hidden">
+        
+        <!-- Decorative Echo Arc Divider -->
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-[#6D1D17]/10 px-3.5 py-1 text-xs font-extrabold text-[#6D1D17]">
+                        <span>🔊</span>
+                        <span data-i18n="echoBadge">Sadece Form Değil, Gerçek Sohbet Kanıtı</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-[#0F213E]" data-i18n="echoTitle">
+                        Saha Yankıları: Neler Konuştuk?
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#0F213E]/75 max-w-2xl font-medium" data-i18n="echoSubtitle">
+                        Kampüste yüz yüze oturduğumuz arkadaşlarımızdan aldığımız gerçek notlar burada. Senin de yaşadığın bir durum varsa <strong class="text-[#6D1D17]">“Yankıla”</strong> butonuna bas, sesini büyüt!
+                    </p>
+                </div>
+
+                <!-- Sort & Add Live Field Note -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="logSort" onchange="renderFieldLogs()" class="rounded-xl border-2 border-[#E5E0D8] bg-white px-3.5 py-2.5 text-xs font-extrabold text-[#0F213E] focus:border-[#2B4C9B] focus:outline-none cursor-pointer">
+                        <option value="echoes" data-i18n="sortTop">En Çok Yankılananlar</option>
+                        <option value="recent" data-i18n="sortRecent">En Yeni Sohbetler</option>
+                    </select>
+
+                    <button onclick="openModal('addNoteModal')" class="btn-burgundy flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold shadow-sm cursor-pointer">
+                        <span>+</span>
+                        <span data-i18n="btnAddFieldNote">Saha Notu Ekle (Canlı Demo)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Echo Cards Grid -->
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2" id="fieldLogGrid">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: KAMPÜSÜN NERESİNDE NE KONUŞULUYOR? (HOTSPOT PICKER) ==================== -->
+    <section id="kampus-noktalari" class="border-y border-[#E5E0D8] bg-white py-14 sm:py-20 relative">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[#2B4C9B]/10 px-3.5 py-1 text-xs font-extrabold text-[#2B4C9B]">
+                    <span>🗺️</span>
+                    <span data-i18n="spotsBadge">Nokta Atışı Dinleme</span>
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F213E]" data-i18n="spotsTitle">
+                    Kampüsün Neresinde Ne Konuşuluyor?
+                </h2>
+                <p class="text-sm sm:text-base text-[#0F213E]/75 font-medium" data-i18n="spotsSubtitle">
+                    En çok vakit geçirdiğin noktayı seç; orada yüz yüze dinlediğimiz başlıkları ve çözüm önerimizi gör.
+                </p>
+            </div>
+
+            <!-- 6 Campus Hotspot Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8" id="zoneTabs">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Active Spot Card -->
+            <div class="relative rounded-3xl border-2 border-[#0F213E]/10 bg-[#FAF8F5] p-6 sm:p-8 shadow-sm overflow-hidden" id="zoneDetailCard">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: BİZİM SÖZÜMÜZ (WARM MANIFESTO BANNER) ==================== -->
+    <section id="sozumuz" class="py-14 sm:py-20 px-4 sm:px-6">
+        <div class="mx-auto max-w-6xl rounded-3xl yanki-poster-bg p-8 sm:p-12 text-white relative overflow-hidden shadow-xl">
+            
+            <!-- Hand-drawn Burgundy Star Accent -->
+            <svg class="pointer-events-none absolute -bottom-8 -right-8 h-40 w-40 text-[#6D1D17] opacity-90" viewBox="0 0 140 140" fill="currentColor" aria-hidden="true">
+                <path d="M70 10 L82 50 L125 35 L92 67 L128 96 L85 86 L89 130 L67 92 L32 122 L52 81 L12 82 L50 60 L25 24 L64 49 Z"/>
+            </svg>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-extrabold text-white">
+                        <span>✦</span>
+                        <span data-i18n="promiseBadge">YANKI team Sözü</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight" data-i18n="promiseTitle">
+                        Sadece seçim haftası değil, dönem boyu kampüsün ortasındayız.
+                    </h2>
+                    <p class="text-sm sm:text-base text-white/90 leading-relaxed font-medium" data-i18n="promiseDesc">
+                        Kapalı kapılar ardında karar alan bir konsey yerine; her hafta açık masa kuran, toplanan her yankının hesabını şeffafça veren ve öğrenciyi gerçekten dinleyen bir ekip için buradayız.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                    <button onclick="openModal('meetupModal')" class="btn-burgundy rounded-2xl px-6 py-4 text-sm font-extrabold shadow-lg cursor-pointer text-center" data-i18n="ctaComeToTable">
+                        ☕ Masaya Gel / Kahve İçelim
+                    </button>
+                    <a href="https://www.instagram.com/yankitedu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#0F213E] hover:bg-[#FAF8F5] transition-all">
+                        <span>Instagram’da @yankitedu</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-[#E5E0D8] bg-white py-10">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <svg class="h-11 w-11" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="54" fill="#FAF8F5" stroke="#0F213E" stroke-width="2.5"/>
+                    <path d="M23 36C14 48 14 72 23 84" stroke="#6D1D17" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M28 40C20 50 20 70 28 80" stroke="#6D1D17" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M33 44C27 52 27 68 33 76" stroke="#6D1D17" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="38" y="62" fill="#0F213E" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="19.5">YANKI</text>
+                    <path d="M38 66C52 77 76 62 98 69C102 70.5 104 73 103 76C101 72 95 71 86 72C68 74 47 83 38 66Z" fill="#6D1D17"/>
+                    <text x="74" y="83" fill="#0F213E" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="13.5">team</text>
+                </svg>
+                <div>
+                    <div class="font-display text-sm font-extrabold text-[#0F213E]">YANKI team • TEDÜ</div>
+                    <p class="text-xs text-[#0F213E]/65" data-i18n="footerTagline">Yüz yüze dinliyoruz, birlikte yankılanıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="text-center sm:text-right space-y-1">
+                <a href="https://www.instagram.com/yankitedu" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-extrabold text-[#6D1D17] hover:underline">
+                    instagram.com/yankitedu
+                </a>
+                <p class="text-[11px] text-[#0F213E]/55" data-i18n="footerDisclaimer">
+                    TED Üniversitesi Öğrenci Konseyi Seçim Kampanyası Etkileşim Prototipi
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FRIENDLY MODALS ==================== -->
+
+    <!-- Modal 1: Masaya Gel / Kahve İçelim -->
+    <div id="meetupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F213E]/65 p-4 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">☕</span>
+                    <h3 class="font-display text-xl font-extrabold text-[#0F213E]" data-i18n="modalMeetupTitle">Masaya Gel / Kahve İçelim</h3>
+                </div>
+                <button onclick="closeModal('meetupModal')" class="rounded-full p-1.5 text-[#0F213E]/50 hover:bg-white hover:text-[#0F213E] cursor-pointer">✕</button>
+            </div>
+            <p class="text-sm text-[#0F213E]/75 mb-4 font-medium" data-i18n="modalMeetupDesc">
+                Resmiyet yok! İsmini veya bölümünü bırak, uğradığında çayını hazırlayalım.
+            </p>
+            <form onsubmit="handleMeetupSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelNameOpt">Adın veya Lakabın (İsteğe bağlı)</label>
+                    <input type="text" id="meetupName" placeholder="Örn: Mert / Bilgisayar Müh." class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm focus:border-[#2B4C9B] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelSpotSelect">Hangi Noktaya Uğrayacaksın?</label>
+                    <select id="meetupSpot" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0F213E] focus:border-[#2B4C9B] focus:outline-none">
+                        <option value="D Blok Giriş">📍 D Blok Giriş (Şu An Aktif)</option>
+                        <option value="Kütüphane Önü Masası">📚 Kütüphane Önü Masası</option>
+                        <option value="Ahmet Ersan Fuaye">🏛️ Ahmet Ersan Fuaye</option>
+                        <option value="Çim Amfi">🌿 Çim Amfi</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelTopicTag">Ne Konuşalım?</label>
+                    <div class="flex flex-wrap gap-1.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Fakülte & Dersler" checked class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagFaculty">Fakülte & Dersler</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Kütüphane & Çalışma" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagLibrary">Kütüphane</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Kulüpler & Etkinlik" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagClubs">Kulüpler</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Sadece Tanışmaya!" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagHi">Sadece Tanışmaya 👋</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-burgundy w-full rounded-xl py-3.5 text-sm font-extrabold shadow-md cursor-pointer mt-2" data-i18n="btnConfirmMeetup">
+                    Haber Ver, Geliyorum!
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Bana Uğra (5 Dk Görüşelim) -->
+    <div id="visitMeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F213E]/65 p-4 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">👋</span>
+                    <h3 class="font-display text-xl font-extrabold text-[#0F213E]" data-i18n="modalVisitTitle">Biz Sana Uğrayalım (5 Dk)</h3>
+                </div>
+                <button onclick="closeModal('visitMeModal')" class="rounded-full p-1.5 text-[#0F213E]/50 hover:bg-white hover:text-[#0F213E] cursor-pointer">✕</button>
+            </div>
+            <p class="text-sm text-[#0F213E]/75 mb-4 font-medium" data-i18n="modalVisitDesc">
+                Laboratuvardan, stüdyodan ya da dersten çıkamıyorsan sorun değil! Nerede olduğunu yaz, bir ekip arkadaşımız yanına gelsin.
+            </p>
+            <form onsubmit="handleVisitSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelCampusWhere">Kampüste Neredesin?</label>
+                    <input type="text" id="visitLocation" required placeholder="Örn: Kütüphane 2. Kat veya G Blok Stüdyo" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm focus:border-[#2B4C9B] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelTopicShort">Kısaca Konumuz Ne?</label>
+                    <input type="text" id="visitTopic" required placeholder="Örn: Ring saatleri, priz sorunu, kulüp odası..." class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm focus:border-[#2B4C9B] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelContactHandle">Instagram Kullanıcı Adın veya İsmin</label>
+                    <input type="text" id="visitContact" required placeholder="@kullaniciadi veya İsim" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm focus:border-[#2B4C9B] focus:outline-none">
+                </div>
+                <button type="submit" class="btn-burgundy w-full rounded-xl py-3.5 text-sm font-extrabold shadow-md cursor-pointer mt-2" data-i18n="btnConfirmVisit">
+                    Ekip Arkadaşı Çağır
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Add Live Demo Field Note -->
+    <div id="addNoteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F213E]/65 p-4 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-extrabold text-[#0F213E]" data-i18n="modalAddNoteTitle">Yeni Saha Yankısı Ekle</h3>
+                <button onclick="closeModal('addNoteModal')" class="rounded-full p-1.5 text-[#0F213E]/50 hover:bg-white hover:text-[#0F213E] cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="handleAddNoteSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelNoteLocation">Nerede Konuştuk?</label>
+                    <input type="text" id="noteLocationInput" required value="D Blok Giriş Masası" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelNoteCount">Kaç Arkadaşımızla Yüz Yüze Konuştuk?</label>
+                    <input type="number" id="notePeopleInput" min="1" max="100" value="7" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelNoteSummary">Sohbet Özeti</label>
+                    <textarea id="noteSummaryInput" rows="3" required placeholder="Yüz yüze sohbetimizde öne çıkan fikri veya sorunu yaz..." class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm"></textarea>
+                </div>
+                <button type="submit" class="btn-burgundy w-full rounded-xl py-3.5 text-sm font-extrabold shadow-md cursor-pointer" data-i18n="btnSaveNote">
+                    Saha Yankılarında Paylaş
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Warm Toast Banner -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border-2 border-[#6D1D17] bg-[#0F213E] px-5 py-4 text-white shadow-2xl transition-all">
+        <div class="flex items-start gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6D1D17] text-sm font-bold text-white">🔊</span>
+            <div>
+                <p class="text-sm font-extrabold" id="toastTitle">Yankılandı!</p>
+                <p class="text-xs text-white/85 mt-0.5 leading-relaxed" id="toastMessage">Mesajın ekibe ulaştı.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== BILINGUAL DICTIONARY (WARM & APPROACHABLE) ====================
+        let currentLang = 'tr';
+        let currentRadarIndex = 0;
+        let activeZoneIndex = 0;
+
+        const i18n = {
+            tr: {
+                navSubtitle: "Gel bir çay içelim, yüz yüze konuşalım!",
+                navWhere: "Şu An Neredeyiz?",
+                navEchoes: "Saha Yankıları",
+                navSpots: "Kampüs Haritası",
+                navPromise: "Sözümüz",
+                heroPill: "TEDÜ Öğrenci Konseyi Aday Ekibi • @yankitedu",
+                heroTitleLine1: "Kampüsteyiz, çayımız hazır;",
+                heroTitleHighlight: "“YANKI”",
+                heroTitleLine2: " masasına gel!",
+                heroDesc: "En iyi fikirler ve gerçek çözümler çay-kahve eşliğinde yüz yüze konuşunca ortaya çıkıyor. Kampüsteyiz, masamıza uğra; aklındakileri içtenlikle dinleyelim, birlikte çözelim.",
+                ctaComeToTable: "Masaya Gel / Kahve İçelim",
+                ctaVisitMe: "Gelemiyorsan Biz Sana Uğrayalım",
+                statTalksLabel: "Yüz Yüze Sohbet",
+                statEchoesLabel: "Kampüs Yankısı",
+                statFacultiesLabel: "Fakülte Turu",
+                radarLiveTag: "ŞU AN KAMPÜSTEYİZ",
+                radarTeamText: "3 ekip arkadaşımız masada",
+                radarQuickBtn: "Geliyorum!",
+                radarSwitchHint: "Bugünkü Diğer Duraklarımızı Gör:",
+                echoBadge: "Kampüsten Gerçek Sohbet Notları",
+                echoTitle: "Saha Yankıları: Neler Konuştuk?",
+                echoSubtitle: "Kampüste yüz yüze oturduğumuz arkadaşlarımızdan aldığımız gerçek notlar burada. Senin de yaşadığın bir durum varsa “Yankıla” butonuna bas, sesini büyüt!",
+                sortTop: "En Çok Yankılananlar",
+                sortRecent: "En Yeni Sohbetler",
+                btnAddFieldNote: "Saha Notu Ekle (Canlı Demo)",
+                spotsBadge: "Nokta Atışı Dinleme",
+                spotsTitle: "Kampüsün Neresinde Ne Konuşuluyor?",
+                spotsSubtitle: "En çok vakit geçirdiğin noktayı seç; orada yüz yüze dinlediğimiz başlıkları ve çözüm önerimizi gör.",
+                promiseBadge: "YANKI team Sözü",
+                promiseTitle: "Sadece seçim haftası değil, dönem boyu kampüsün ortasındayız.",
+                promiseDesc: "Kapalı kapılar ardında karar alan bir konsey yerine; her hafta açık masa kuran, toplanan her yankının hesabını şeffafça veren ve öğrenciyi gerçekten dinleyen bir ekip için buradayız.",
+                footerTagline: "Yüz yüze dinliyoruz, birlikte yankılanıyoruz.",
+                footerDisclaimer: "TED Üniversitesi Öğrenci Konseyi Seçim Kampanyası Etkileşim Prototipi",
+                modalMeetupTitle: "Masaya Gel / Kahve İçelim",
+                modalMeetupDesc: "Resmiyet yok! İsmini veya bölümünü bırak, uğradığında çayını hazırlayalım.",
+                labelNameOpt: "Adın veya Lakabın (İsteğe bağlı)",
+                labelSpotSelect: "Hangi Noktaya Uğrayacaksın?",
+                labelTopicTag: "Ne Konuşalım?",
+                tagFaculty: "Fakülte & Dersler",
+                tagLibrary: "Kütüphane",
+                tagClubs: "Kulüpler",
+                tagHi: "Sadece Tanışmaya 👋",
+                btnConfirmMeetup: "Haber Ver, Geliyorum!",
+                modalVisitTitle: "Biz Sana Uğrayalım (5 Dk)",
+                modalVisitDesc: "Laboratuvardan, stüdyodan ya da dersten çıkamıyorsan sorun değil! Nerede olduğunu yaz, bir ekip arkadaşımız yanına gelsin.",
+                labelCampusWhere: "Kampüste Neredesin?",
+                labelTopicShort: "Kısaca Konumuz Ne?",
+                labelContactHandle: "Instagram Kullanıcı Adın veya İsmin",
+                btnConfirmVisit: "Ekip Arkadaşı Çağır",
+                modalAddNoteTitle: "Yeni Saha Yankısı Ekle",
+                labelNoteLocation: "Nerede Konuştuk?",
+                labelNoteCount: "Kaç Arkadaşımızla Yüz Yüze Konuştuk?",
+                labelNoteSummary: "Sohbet Özeti",
+                btnSaveNote: "Saha Yankılarında Paylaş",
+                echoBtn: "Yankıla (+1)",
+                echoedBtn: "Yankılandı!",
+                spokenWith: "arkadaşımızla yüz yüze konuşuldu"
+            },
+            en: {
+                navSubtitle: "Grab a tea with us, let's chat in person!",
+                navWhere: "Where Are We?",
+                navEchoes: "Field Echoes",
+                navSpots: "Campus Map",
+                navPromise: "Our Promise",
+                heroPill: "TEDU Student Council Candidate Team • @yankitedu",
+                heroTitleLine1: "We're on campus, tea is ready;",
+                heroTitleHighlight: "“YANKI”",
+                heroTitleLine2: " table is waiting!",
+                heroDesc: "The best ideas and real solutions happen when we talk side by side over tea or coffee. We’re on campus—drop by our table so we can listen face-to-face and solve things together.",
+                ctaComeToTable: "Pull Up a Chair / Grab Coffee",
+                ctaVisitMe: "Can't Leave? We'll Come to You",
+                statTalksLabel: "Face-to-Face Chats",
+                statEchoesLabel: "Campus Echoes",
+                statFacultiesLabel: "Faculty Tour",
+                radarLiveTag: "LIVE ON CAMPUS NOW",
+                radarTeamText: "3 teammates at the table",
+                radarQuickBtn: "I'm Coming!",
+                radarSwitchHint: "Check Today's Other Campus Stops:",
+                echoBadge: "Real Campus Chat Notes",
+                echoTitle: "Field Echoes: What We Talked About",
+                echoSubtitle: "Real notes from students we sat down with across campus. Experiencing the same thing? Tap “Echo” to amplify the voice!",
+                sortTop: "Most Echoed",
+                sortRecent: "Newest Chats",
+                btnAddFieldNote: "Add Field Note (Live Demo)",
+                spotsBadge: "Spot-by-Spot Listening",
+                spotsTitle: "What's Buzzing Around Campus?",
+                spotsSubtitle: "Pick your favorite hangout or study spot to see what students shared there and how we'll act on it.",
+                promiseBadge: "The YANKI team Promise",
+                promiseTitle: "Not just for election week—we're on campus all semester long.",
+                promiseDesc: "Instead of a council behind closed doors, we're building a team that sets up an open table every week, reports back transparently, and truly listens.",
+                footerTagline: "Listening face-to-face, echoing together.",
+                footerDisclaimer: "TED University Student Council Election Campaign Interactive Prototype",
+                modalMeetupTitle: "Pull Up a Chair / Grab Coffee",
+                modalMeetupDesc: "Zero formality! Drop your name or major so we can have tea ready when you swing by.",
+                labelNameOpt: "Your Name or Nickname (Optional)",
+                labelSpotSelect: "Which Spot Are You Visiting?",
+                labelTopicTag: "What Should We Chat About?",
+                tagFaculty: "Faculty & Classes",
+                tagLibrary: "Library",
+                tagClubs: "Clubs",
+                tagHi: "Just Saying Hi 👋",
+                btnConfirmMeetup: "Let Team Know I'm Coming!",
+                modalVisitTitle: "We'll Come to You (5 Mins)",
+                modalVisitDesc: "Stuck in a lab, studio, or between classes? Tell us where you are and a teammate will come chat for 5 minutes.",
+                labelCampusWhere: "Where Are You on Campus?",
+                labelTopicShort: "Quick Topic",
+                labelContactHandle: "Your Instagram Handle or Name",
+                btnConfirmVisit: "Call a Teammate Over",
+                modalAddNoteTitle: "Log a New Field Echo",
+                labelNoteLocation: "Where Did We Chat?",
+                labelNoteCount: "How Many Students Did We Meet?",
+                labelNoteSummary: "Conversation Summary",
+                btnSaveNote: "Publish to Field Echoes",
+                echoBtn: "Echo (+1)",
+                echoedBtn: "Echoed!",
+                spokenWith: "students spoken with in person"
+            }
+        };
+
+        // ==================== LIVE RADAR CAMPUS SPOTS ====================
+        const radarSpots = [
+            {
+                time: "12:30 – 17:30",
+                titleTr: "D Blok Giriş",
+                titleEn: "D Block Entrance",
+                descTr: "Termosta sıcak çayımız ve not defterlerimiz hazır! Ders arası 5 dakikanı ayır, fakültende neleri değiştirebileceğimizi beraber konuşalım.",
+                descEn: "Hot tea and field notebooks are ready! Take 5 minutes between classes so we can chat eye-to-eye about what to improve in your faculty.",
+                treatTr: "☕ Çay & kurabiye bizden",
+                treatEn: "☕ Free tea & cookies"
+            },
+            {
+                time: "14:00 – 18:00",
+                titleTr: "Kütüphane Önü Masası",
+                titleEn: "Library Entrance Table",
+                descTr: "Vize-final yoğunluğu, grup odası rezervasyonları ve priz noktaları üzerine kütüphaneden çıkan arkadaşlarımızla birebir sohbet ediyoruz.",
+                descEn: "Chatting face-to-face with students leaving the library about exam-week capacity, group study rooms, and power outlets.",
+                treatTr: "🍫 Kahve molası ikramı",
+                treatEn: "🍫 Study-break coffee treats"
+            },
+            {
+                time: "11:30 – 15:30",
+                titleTr: "Ahmet Ersan Fuaye",
+                titleEn: "Ahmet Ersan Foyer",
+                descTr: "Mühendislik ve İİBF ders çıkışlarında lab yazılımları, seçmeli ders kontenjanları ve staj duyurularını konuşuyoruz.",
+                descEn: "Catching Engineering and FEAS students after lectures to discuss lab software, elective quotas, and internship support.",
+                treatTr: "💬 Açık mikrofon sohbeti",
+                treatEn: "💬 Open-mic casual chat"
+            },
+            {
+                time: "15:00 – 17:30",
+                titleTr: "Çim Amfi",
+                titleEn: "Grass Amphitheater",
+                descTr: "Öğrenci toplulukları, kampüs şenlikleri ve sosyal yaşam fikirleri için Çim Amfi’de rahat bir sohbet halkası kurduk.",
+                descEn: "Hanging out at the Grass Amphitheater for relaxed conversations about student clubs, campus festivals, and social life.",
+                treatTr: "🎶 Müzik & sohbet",
+                treatEn: "🎶 Chill music & chats"
+            }
+        ];
+
+        // ==================== FIELD ECHOES (PROOF OF FACE-TO-FACE CHATS) ====================
+        let fieldLogs = [
+            {
+                id: 101,
+                locationTr: "Kütüphane Giriş Sohbeti",
+                locationEn: "Library Entrance Chat",
+                dateTr: "Bugün, 14:20",
+                dateEn: "Today, 14:20",
+                peopleCount: 19,
+                categoryTr: "Kütüphane & Çalışma",
+                categoryEn: "Library & Study",
+                textTr: "Grup çalışma odaları sistemde dolu görünüyor ama çoğu oda boş kalıyor. Rezervasyon saatinden 15 dk sonra giriş yapılmazsa odanın otomatik olarak diğer öğrencilere açılması çok isteniyor.",
+                textEn: "Group study rooms show as booked online while sitting empty. Students strongly want a 15-minute check-in rule so unused rooms automatically open up for others.",
+                echoes: 74,
+                echoed: false,
+                timestamp: 4
+            },
+            {
+                id: 102,
+                locationTr: "D Blok Giriş Masası",
+                locationEn: "D Block Entrance Table",
+                dateTr: "Dün, 13:15",
+                dateEn: "Yesterday, 13:15",
+                peopleCount: 26,
+                categoryTr: "Yemekhane & Beslenme",
+                categoryEn: "Dining & Food",
+                textTr: "12:00-13:30 arası yemekhane sırası yüzünden öğleden sonraki derse yetişmek zorlaşıyor. Hızlı sandviç/salata noktası ve daha fazla vegan/vejetaryen seçenek talep edildi.",
+                textEn: "Lunch lines between 12:00-13:30 make it tough to reach afternoon classes on time. Students asked for a grab-and-go express counter and more vegan/vegetarian options.",
+                echoes: 91,
+                echoed: false,
+                timestamp: 3
+            },
+            {
+                id: 103,
+                locationTr: "G Blok Mimarlık Stüdyo Katı",
+                locationEn: "Block G Architecture Studio",
+                dateTr: "2 Gün Önce",
+                dateEn: "2 Days Ago",
+                peopleCount: 15,
+                categoryTr: "Stüdyo & Lablar",
+                categoryEn: "Studios & Labs",
+                textTr: "Stüdyo masalarında priz çoklayıcıların yetersizliği ve gece geç saatlerde maket/proje çıkışı sonrası kampüs içi güvenli aydınlatma ile ring saatleri birebir konuşuldu.",
+                textEn: "We talked in person about the shortage of power strips at studio desks and safer campus lighting plus late shuttle options after night project sessions.",
+                echoes: 58,
+                echoed: false,
+                timestamp: 2
+            },
+            {
+                id: 104,
+                locationTr: "Çim Amfi Topluluk Buluşması",
+                locationEn: "Grass Amphitheater Club Meetup",
+                dateTr: "3 Gün Önce",
+                dateEn: "3 Days Ago",
+                peopleCount: 22,
+                categoryTr: "Kulüpler & Sosyal Yaşam",
+                categoryEn: "Clubs & Social Life",
+                textTr: "Öğrenci topluluklarının etkinlik afiş ve salon onay süreçlerinin çok uzadığı, ayrıca kulüp malzemeleri için ortak dolap/depo alanına ihtiyaç duyulduğu not alındı.",
+                textEn: "Student societies shared that event room approvals take too long and that clubs urgently need shared storage lockers for event materials.",
+                echoes: 67,
+                echoed: false,
+                timestamp: 1
+            }
+        ];
+
+        // ==================== CAMPUS HOTSPOTS DATA ====================
+        const campusZones = [
+            {
+                icon: "📚",
+                nameTr: "Kütüphane",
+                nameEn: "Library",
+                talksCount: 48,
+                issueTr: "Sınav dönemlerinde yer bulma stresi, gelinmeyen grup odası rezervasyonları ve ortak masalardaki priz azlığı.",
+                issueEn: "Finding seats during exam weeks, no-show group study room bookings, and limited power outlets at shared tables.",
+                planTr: "15 dakikalık QR check-in ile boş kalan odaları anında kullanıma açacağız; sınav haftalarında 7/24 açık kat sayısını ve çoklu priz istasyonlarını artıracağız.",
+                planEn: "Introduce 15-min QR check-in to auto-release unused rooms, expand 24/7 open floors during exams, and add multi-port charging stations."
+            },
+            {
+                icon: "🍽️",
+                nameTr: "Yemekhane",
+                nameEn: "Dining",
+                talksCount: 54,
+                issueTr: "Öğle pik saatlerinde uzayan kasa kuyrukları, hızlı ve ekonomik atıştırmalık eksikliği ve porsiyon/fiyat dengesi.",
+                issueEn: "Long checkout queues during noon rush hours, lack of quick budget-friendly snacks, and portion/price balance.",
+                planTr: "Ders arasına yetişmek isteyenler için Express Sandviç/Salata noktası kurduracağız ve her ay Konsey–SKS Yemek Denetim Masası ile menüleri takip edeceğiz.",
+                planEn: "Launch a Grab-and-Go Express counter for tight class breaks and hold a monthly Council–Dining Audit Table to review menus and pricing."
+            },
+            {
+                icon: "💻",
+                nameTr: "D Blok & Lablar",
+                nameEn: "Block D & Labs",
+                talksCount: 35,
+                issueTr: "Bilgisayar laboratuvarlarındaki güncel yazılım lisansları ve bazı dersliklerdeki klima/havalandırma sorunları.",
+                issueEn: "Outdated software licenses in computer labs and HVAC/ventilation issues in several classrooms.",
+                planTr: "Her dönem başı fakülte temsilcilerimizle 'Lab & Yazılım Hazırlık Taraması' yapıp eksikleri dönem başlamadan yönetime çözdüreceğiz.",
+                planEn: "Run a pre-semester 'Lab & Software Readiness Check' with faculty reps so missing tools are fixed before classes begin."
+            },
+            {
+                icon: "🚌",
+                nameTr: "Ring & Ulaşım",
+                nameEn: "Shuttle",
+                talksCount: 31,
+                issueTr: "08:40 ve 17:15 ders giriş-çıkışlarındaki ring yığılmaları ile akşam kulüp etkinlikleri sonrası ulaşım belirsizliği.",
+                issueEn: "Shuttle crowding at 08:40 and 17:15 peaks and unclear transit schedules after evening club activities.",
+                planTr: "TEDÜ Mobil üzerinden canlı ring konum/doluluk takibi ve akşam 19:00–21:00 ek seferlerinin düzenli programa eklenmesini sağlayacağız.",
+                planEn: "Push for live shuttle tracking on TEDU Mobile and regular 19:00 & 21:00 evening shuttle loops for club participants."
+            },
+            {
+                icon: "🎭",
+                nameTr: "Kulüp Alanları",
+                nameEn: "Club Spaces",
+                talksCount: 41,
+                issueTr: "Etkinlik izin süreçlerindeki bürokrasi, afiş/duyuru kısıtları ve toplulukların malzeme koyacak ortak alanı olmaması.",
+                issueEn: "Slow event approval bureaucracy, poster restrictions, and lack of shared storage space for student club gear.",
+                planTr: "Tek tıkla takip edilebilen şeffaf etkinlik onay takvimi ve topluluklar için randevulu ortak çalışma/depo odası tahsis edeceğiz.",
+                planEn: "Create a transparent digital event approval tracker and dedicated shared storage/workspace lockers for student societies."
+            },
+            {
+                icon: "🌿",
+                nameTr: "Çim Amfi",
+                nameEn: "Grass Amphitheater",
+                talksCount: 29,
+                issueTr: "Açık alanda prizli çalışma masası azlığı, gölgelik oturma alanları ve kampüs içi akustik/müzik etkinlikleri talebi.",
+                issueEn: "Lack of outdoor tables with power outlets, shaded seating, and student-led acoustic/music gatherings.",
+                planTr: "Çim Amfi çevresine güneş enerjili şarj noktaları, rahat oturma birimleri ve her Cuma öğrenci müzisyenlere açık akustik sahne getireceğiz.",
+                planEn: "Add solar-powered charging benches around the Grass Amphitheater, cozy outdoor seating, and a Friday open-mic acoustic stage for TEDU student musicians."
+            }
+        ];
+
+        // ==================== LANGUAGE SWITCHER ====================
+        function toggleLanguage() {
+            currentLang = currentLang === 'tr' ? 'en' : 'tr';
+            document.documentElement.lang = currentLang;
+
+            const badgeTR = document.getElementById('langBadgeTR');
+            const badgeEN = document.getElementById('langBadgeEN');
+            if (currentLang === 'tr') {
+                badgeTR.className = 'text-[#6D1D17] underline decoration-2 underline-offset-2';
+                badgeEN.className = 'opacity-60';
+            } else {
+                badgeTR.className = 'opacity-60';
+                badgeEN.className = 'text-[#6D1D17] underline decoration-2 underline-offset-2';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            // Also update Radar Quick Switch Buttons for TR/EN consistency
+            const radarBtns = document.querySelectorAll('.radar-spot-btn');
+            const spotLabels = currentLang === 'tr'
+                ? ['📍 D Blok Giriş', '📚 Kütüphane Önü', '🏛️ Ahmet Ersan Fuaye', '🌿 Çim Amfi']
+                : ['📍 D Block Entrance', '📚 Library Entrance', '🏛️ Ahmet Ersan Foyer', '🌿 Grass Amphitheater'];
+            radarBtns.forEach((btn, idx) => {
+                if (spotLabels[idx]) btn.textContent = spotLabels[idx];
+            });
+
+            selectRadarSpot(currentRadarIndex);
+            renderFieldLogs();
+            renderZoneSection();
+        }
+
+        // ==================== RADAR SPOT SWITCHER ====================
+        function selectRadarSpot(index) {
+            currentRadarIndex = index;
+            const spot = radarSpots[index];
+            document.getElementById('radarTimeSlot').textContent = spot.time;
+            document.getElementById('radarSpotTitle').textContent = currentLang === 'tr' ? spot.titleTr : spot.titleEn;
+            document.getElementById('radarSpotDesc').textContent = currentLang === 'tr' ? spot.descTr : spot.descEn;
+            document.getElementById('radarTreatText').textContent = currentLang === 'tr' ? spot.treatTr : spot.treatEn;
+
+            const buttons = document.querySelectorAll('.radar-spot-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'radar-spot-btn rounded-xl bg-[#2B4C9B] px-3 py-2 text-left text-xs font-bold text-white shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'radar-spot-btn rounded-xl bg-white border border-[#E5E0D8] px-3 py-2 text-left text-xs font-bold text-[#0F213E] hover:border-[#2B4C9B] transition-all cursor-pointer';
+                }
+            });
+        }
+
+        // ==================== FIELD ECHOES RENDERING & RIPPLE EFFECT ====================
+        function toggleEcho(id, btnEl) {
+            const log = fieldLogs.find(l => l.id === id);
+            if (!log) return;
+
+            log.echoed = !log.echoed;
+            log.echoes += log.echoed ? 1 : -1;
+
+            // Update total echo stat counter
+            const echoStatEl = document.getElementById('statEchoes');
+            echoStatEl.textContent = parseInt(echoStatEl.textContent, 10) + (log.echoed ? 1 : -1);
+
+            renderFieldLogs();
+
+            // Trigger visual echo ripple burst on the clicked card
+            setTimeout(() => {
+                const updatedBtn = document.getElementById(`echo-btn-${id}`);
+                if (updatedBtn && log.echoed) {
+                    updatedBtn.classList.add('echo-burst');
+                }
+            }, 10);
+        }
+
+        function renderFieldLogs() {
+            const sortMode = document.getElementById('logSort').value;
+            const sorted = [...fieldLogs].sort((a, b) => {
+                if (sortMode === 'echoes') return b.echoes - a.echoes;
+                return b.timestamp - a.timestamp;
+            });
+
+            const grid = document.getElementById('fieldLogGrid');
+            grid.innerHTML = sorted.map(log => {
+                const location = currentLang === 'tr' ? log.locationTr : log.locationEn;
+                const date = currentLang === 'tr' ? log.dateTr : log.dateEn;
+                const category = currentLang === 'tr' ? log.categoryTr : log.categoryEn;
+                const text = currentLang === 'tr' ? log.textTr : log.textEn;
+                const echoText = log.echoed ? i18n[currentLang].echoedBtn : i18n[currentLang].echoBtn;
+
+                return `
+                    <div class="group relative rounded-3xl border-2 border-[#E5E0D8] bg-white p-6 shadow-sm hover:border-[#2B4C9B]/50 hover:shadow-md transition-all overflow-hidden">
+                        <!-- Subtle Echo Wave Arcs in Card Corner -->
+                        <svg class="pointer-events-none absolute -bottom-4 -right-4 h-24 w-24 text-[#2B4C9B]/10 group-hover:text-[#6D1D17]/15 transition-colors" viewBox="0 0 80 80" fill="none">
+                            <path d="M15 70 C20 40, 40 20, 70 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M28 74 C32 48, 48 32, 74 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M41 78 C44 56, 56 44, 78 41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="rounded-lg bg-[#2B4C9B] px-2.5 py-1 text-xs font-extrabold text-white">${category}</span>
+                                <span class="text-xs font-bold text-[#0F213E]/65">• ${location}</span>
+                            </div>
+                            <span class="text-xs font-semibold text-[#0F213E]/50">${date}</span>
+                        </div>
+
+                        <p class="text-sm sm:text-base text-[#0F213E] leading-relaxed font-medium mb-5">
+                            “${text}”
+                        </p>
+
+                        <div class="relative z-10 flex items-center justify-between border-t border-[#E5E0D8] pt-4">
+                            <div class="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5] border border-[#E5E0D8] px-3 py-1 text-xs font-bold text-[#0F213E]">
+                                <span>🗣️</span>
+                                <span>${log.peopleCount} ${i18n[currentLang].spokenWith}</span>
+                            </div>
+
+                            <button id="echo-btn-${log.id}" onclick="toggleEcho(${log.id}, this)" class="flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+                                log.echoed
+                                    ? 'bg-[#6D1D17] text-white shadow-sm'
+                                    : 'border-2 border-[#0F213E] bg-white text-[#0F213E] hover:bg-[#6D1D17] hover:border-[#6D1D17] hover:text-white'
+                            }">
+                                <span>🔊 ${echoText}</span>
+                                <span class="rounded-md bg-black/10 px-1.5 py-0.5">${log.echoes}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== CAMPUS HOTSPOTS SECTION ====================
+        function selectZone(index) {
+            activeZoneIndex = index;
+            renderZoneSection();
+        }
+
+        function renderZoneSection() {
+            const tabsEl = document.getElementById('zoneTabs');
+            tabsEl.innerHTML = campusZones.map((zone, idx) => {
+                const isActive = idx === activeZoneIndex;
+                const name = currentLang === 'tr' ? zone.nameTr : zone.nameEn;
+                return `
+                    <button onclick="selectZone(${idx})" class="flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-3.5 text-center transition-all cursor-pointer ${
+                        isActive
+                            ? 'border-[#2B4C9B] bg-[#2B4C9B] text-white shadow-md scale-[1.02]'
+                            : 'border-[#E5E0D8] bg-[#FAF8F5] text-[#0F213E] hover:border-[#2B4C9B]/50'
+                    }">
+                        <span class="text-2xl">${zone.icon}</span>
+                        <span class="text-xs font-extrabold">${name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const active = campusZones[activeZoneIndex];
+            const detailEl = document.getElementById('zoneDetailCard');
+            const zoneName = currentLang === 'tr' ? active.nameTr : active.nameEn;
+            const issue = currentLang === 'tr' ? active.issueTr : active.issueEn;
+            const plan = currentLang === 'tr' ? active.planTr : active.planEn;
+
+            detailEl.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E0D8] pb-5 mb-6">
+                    <div class="flex items-center gap-3.5">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2B4C9B]/10 text-2xl">${active.icon}</span>
+                        <div>
+                            <h3 class="font-display text-xl font-extrabold text-[#0F213E]">${zoneName}</h3>
+                            <p class="text-xs font-bold text-[#6D1D17]">
+                                ${currentLang === 'tr'
+                                    ? `Burada ${active.talksCount} arkadaşımızla yüz yüze konuştuk`
+                                    : `Spoke face-to-face with ${active.talksCount} students here`}
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="openModal('visitMeModal')" class="btn-burgundy rounded-xl px-4 py-2.5 text-xs font-extrabold self-start md:self-auto cursor-pointer">
+                        ${currentLang === 'tr' ? '👋 Bu Konuda Yüz Yüze Konuşalım' : '👋 Let’s Chat About This In Person'}
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="rounded-2xl bg-white p-5 border border-[#E5E0D8]">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#2B4C9B] mb-2">
+                            ${currentLang === 'tr' ? '1. Sahada Dinlediğimiz Ortak Dert' : '1. What We Heard Face-to-Face'}
+                        </div>
+                        <p class="text-sm sm:text-base font-medium text-[#0F213E] leading-relaxed">${issue}</p>
+                    </div>
+                    <div class="rounded-2xl bg-[#6D1D17]/[0.06] p-5 border border-[#6D1D17]/20">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#6D1D17] mb-2">
+                            ${currentLang === 'tr' ? '2. YANKI team Çözüm Önerisi' : '2. How YANKI team Will Solve It'}
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-[#0F213E] leading-relaxed">${plan}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== MODALS & FORM HANDLERS ====================
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleMeetupSubmit(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('meetupName').value.trim();
+            const spot = document.getElementById('meetupSpot').value;
+            const display = nameInput || (currentLang === 'tr' ? 'Dostum' : 'Friend');
+
+            const talkStat = document.getElementById('statTalks');
+            talkStat.textContent = parseInt(talkStat.textContent, 10) + 1;
+
+            closeModal('meetupModal');
+            e.target.reset();
+            showToast(
+                currentLang === 'tr' ? `Harika ${display}, bekliyoruz! ☕` : `Awesome ${display}, see you soon! ☕`,
+                currentLang === 'tr'
+                    ? `${spot} noktasındaki masamıza haber verdik. Çayın hazır!`
+                    : `We let our team at ${spot} know. Tea is ready!`
+            );
+        }
+
+        function handleVisitSubmit(e) {
+            e.preventDefault();
+            const loc = document.getElementById('visitLocation').value;
+            const contact = document.getElementById('visitContact').value;
+
+            closeModal('visitMeModal');
+            e.target.reset();
+            showToast(
+                currentLang === 'tr' ? 'Yola Çıkıyoruz! 👋' : 'On Our Way! 👋',
+                currentLang === 'tr'
+                    ? `${loc} noktasına 5 dakika içinde ${contact} için uğruyoruz.`
+                    : `Heading to ${loc} within 5 mins to meet ${contact}.`
+            );
+        }
+
+        function handleAddNoteSubmit(e) {
+            e.preventDefault();
+            const loc = document.getElementById('noteLocationInput').value.trim();
+            const people = parseInt(document.getElementById('notePeopleInput').value, 10) || 1;
+            const summary = document.getElementById('noteSummaryInput').value.trim();
+
+            const newEntry = {
+                id: Date.now(),
+                locationTr: loc,
+                locationEn: loc,
+                dateTr: "Az Önce",
+                dateEn: "Just Now",
+                peopleCount: people,
+                categoryTr: "Canlı Saha Notu",
+                categoryEn: "Live Field Note",
+                textTr: summary,
+                textEn: summary,
+                echoes: 1,
+                echoed: true,
+                timestamp: Date.now()
+            };
+
+            fieldLogs.unshift(newEntry);
+
+            const talkStat = document.getElementById('statTalks');
+            const echoStat = document.getElementById('statEchoes');
+            talkStat.textContent = parseInt(talkStat.textContent, 10) + people;
+            echoStat.textContent = parseInt(echoStat.textContent, 10) + 1;
+
+            closeModal('addNoteModal');
+            e.target.reset();
+            renderFieldLogs();
+            showToast(
+                currentLang === 'tr' ? 'Saha Yankısı Eklendi! 🔊' : 'Field Echo Published! 🔊',
+                currentLang === 'tr'
+                    ? 'Yüz yüze sohbet notumuz canlı duvarda yayında.'
+                    : 'Your face-to-face chat summary is live on the wall.'
+            );
+        }
+
+        // ==================== TOAST HELPER ====================
+        let toastTimeout;
+        function showToast(title, message) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 4400);
+        }
+
+        window.addEventListener('click', (e) => {
+            ['meetupModal', 'visitMeModal', 'addNoteModal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) closeModal(id);
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectRadarSpot(0);
+            renderFieldLogs();
+            renderZoneSection();
+        });
+    </script>
+</body>
+</html>
