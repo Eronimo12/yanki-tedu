@@ -87,7 +87,7 @@
 <body class="antialiased selection:bg-[#6D1D17] selection:text-white">
 
     <script>
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxClgeQvNtJKc9u9NgjX14Vy599rnMRoA056lOXmjoznG4jC_74MqWfND2GepEHkHj9kA/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyab6HVecjBCzgGN5DW_LFG3BHjV0Hjj6ttI6fG796Vw8Wj8zpDlabUr1PQ4xzQvZ8ceA/exec";
     </script>
 
     <!-- ==================== TOP NAVIGATION BAR ==================== -->
@@ -116,7 +116,7 @@
                         <span class="ml-1 rounded-full bg-[#2B4C9B] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">TEDÜ</span>
                     </div>
                     <p class="text-[11px] font-medium text-[#0F213E]/70 hidden sm:block" data-i18n="navSubtitle">
-                        Gel bir çay içelim, yüz yüze konuşalım!
+                        Senin sesin, kampüsün yankısı!
                     </p>
                 </div>
             </a>
@@ -186,21 +186,21 @@
                     </div>
 
                     <h1 class="font-display text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl text-white">
-                        <span data-i18n="heroTitleLine1">Kampüsteyiz, çayımız hazır;</span>
+                        <span data-i18n="heroTitleLine1">Kampüsteyiz, kulağımız sende;</span>
                         <span class="block mt-1">
                             <span class="inline-block rounded-xl bg-[#6D1D17] px-3 py-1 text-white shadow-md -rotate-1" data-i18n="heroTitleHighlight">“YANKI”</span>
-                            <span data-i18n="heroTitleLine2"> masasına gel!</span>
+                            <span data-i18n="heroTitleLine2"> masasına uğra!</span>
                         </span>
                     </h1>
 
                     <p class="max-w-xl text-base leading-relaxed text-white/90 sm:text-lg font-medium" data-i18n="heroDesc">
-                        En iyi fikirler ve gerçek çözümler çay-kahve eşliğinde yüz yüze konuşunca ortaya çıkıyor. Kampüsteyiz, masamıza uğra; aklındakileri içtenlikle dinleyelim, birlikte çözelim.
+                        En iyi fikirler ve gerçek çözümler yan yana oturup samimiyetle konuşunca ortaya çıkıyor. Kampüsteyiz, masamıza uğra; aklındakileri içtenlikle dinleyelim, birlikte çözelim.
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
                         <button onclick="openModal('meetupModal')" class="btn-burgundy flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-sm sm:text-base font-extrabold shadow-xl cursor-pointer">
-                            <span>☕</span>
-                            <span data-i18n="ctaComeToTable">Masaya Gel / Kahve İçelim</span>
+                            <span>💬</span>
+                            <span data-i18n="ctaComeToTable">Masaya Uğra / Sohbet Edelim</span>
                         </button>
 
                         <button onclick="openModal('visitMeModal')" class="flex items-center justify-center gap-2.5 rounded-2xl border-2 border-white/80 bg-white/10 px-6 py-4 text-sm sm:text-base font-extrabold text-white backdrop-blur-sm hover:bg-white hover:text-[#0F213E] transition-all cursor-pointer">
@@ -209,7 +209,7 @@
                         </button>
                     </div>
 
-                    <!-- Starting from 0 Counters -->
+                    <!-- Starting strictly at 0 -->
                     <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4">
                         <div class="rounded-2xl bg-[#0F213E]/55 border border-white/15 p-3.5 sm:p-4">
                             <div class="font-display text-2xl sm:text-3xl font-extrabold text-white" id="statTalks">0</div>
@@ -260,7 +260,7 @@
                                 </h2>
                             </div>
                             <p class="text-sm text-[#0F213E]/80 leading-relaxed font-medium" id="radarSpotDesc">
-                                Termosta sıcak çayımız ve not defterlerimiz hazır! Ders arası 5 dakikanı ayır, fakültende neleri değiştirebileceğimizi beraber konuşalım.
+                                Not defterlerimiz açık, ekibimizle buradayız! Ders arası 5 dakikanı ayır, fakültende neleri değiştirebileceğimizi beraber konuşalım.
                             </p>
 
                             <div class="flex items-center justify-between rounded-2xl bg-white border border-[#E5E0D8] p-3 mt-2">
@@ -272,7 +272,7 @@
                                     </div>
                                     <div>
                                         <p class="text-xs font-extrabold text-[#0F213E]" data-i18n="radarTeamText">3 ekip arkadaşımız masada</p>
-                                        <p class="text-[11px] text-[#6D1D17] font-semibold" id="radarTreatText">☕ Çay & kurabiye bizden</p>
+                                        <p class="text-[11px] text-[#6D1D17] font-semibold" id="radarTreatText">🤝 Samimi sohbet & açık mikrofon</p>
                                     </div>
                                 </div>
                                 <button onclick="openModal('meetupModal')" class="rounded-xl bg-[#0F213E] px-3 py-2 text-xs font-bold text-white hover:bg-[#6D1D17] transition-colors cursor-pointer" data-i18n="radarQuickBtn">
@@ -336,9 +336,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2" id="fieldLogGrid">
-                <!-- Rendered dynamically via JS -->
-            </div>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2" id="fieldLogGrid"></div>
         </div>
     </section>
 
@@ -387,7 +385,7 @@
 
                 <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                     <button onclick="openModal('meetupModal')" class="btn-burgundy rounded-2xl px-6 py-4 text-sm font-extrabold shadow-lg cursor-pointer text-center" data-i18n="ctaComeToTable">
-                        ☕ Masaya Gel / Kahve İçelim
+                        💬 Masaya Uğra / Sohbet Edelim
                     </button>
                     <a href="https://www.instagram.com/yankitedu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#0F213E] hover:bg-[#FAF8F5] transition-all">
                         <span>Instagram’da @yankitedu</span>
@@ -430,18 +428,18 @@
 
     <!-- ==================== MODALS ==================== -->
 
-    <!-- Modal 1: Masaya Gel / Kahve İçelim -->
+    <!-- Modal 1: Masaya Uğra / Sohbet Edelim -->
     <div id="meetupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F213E]/65 p-4 backdrop-blur-sm">
         <div class="relative w-full max-w-md rounded-3xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-6 sm:p-7 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-2xl">☕</span>
-                    <h3 class="font-display text-xl font-extrabold text-[#0F213E]" data-i18n="modalMeetupTitle">Masaya Gel / Kahve İçelim</h3>
+                    <span class="text-2xl">💬</span>
+                    <h3 class="font-display text-xl font-extrabold text-[#0F213E]" data-i18n="modalMeetupTitle">Masaya Uğra / Sohbet Edelim</h3>
                 </div>
                 <button onclick="closeModal('meetupModal')" class="rounded-full p-1.5 text-[#0F213E]/50 hover:bg-white hover:text-[#0F213E] cursor-pointer">✕</button>
             </div>
             <p class="text-sm text-[#0F213E]/75 mb-4 font-medium" data-i18n="modalMeetupDesc">
-                Resmiyet yok! İsmini veya bölümünü bırak, uğradığında çayını hazırlayalım.
+                Resmiyet yok! İsmini veya bölümünü bırak, uğradığında seni güler yüzle karşılayalım.
             </p>
             <form onsubmit="handleMeetupSubmit(event)" class="space-y-3.5">
                 <div>
@@ -518,7 +516,7 @@
         </div>
     </div>
 
-    <!-- Modal 3: YANKI Team Admin Panel (Google Sheets Connected) -->
+    <!-- Modal 3: YANKI Team Admin Panel -->
     <div id="teamAdminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F213E]/70 p-4 backdrop-blur-sm overflow-y-auto">
         <div class="relative w-full max-w-lg rounded-3xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-6 sm:p-7 shadow-2xl my-8">
             <div class="flex items-center justify-between mb-3">
@@ -604,17 +602,17 @@
 
         const i18n = {
             tr: {
-                navSubtitle: "Gel bir çay içelim, yüz yüze konuşalım!",
+                navSubtitle: "Senin sesin, kampüsün yankısı!",
                 navWhere: "Şu An Neredeyiz?",
                 navEchoes: "Saha Yankıları",
                 navSpots: "Kampüs Haritası",
                 navPromise: "Sözümüz",
                 heroPill: "TEDÜ Öğrenci Konseyi Aday Ekibi • @yankitedu",
-                heroTitleLine1: "Kampüsteyiz, çayımız hazır;",
+                heroTitleLine1: "Kampüsteyiz, kulağımız sende;",
                 heroTitleHighlight: "“YANKI”",
-                heroTitleLine2: " masasına gel!",
-                heroDesc: "En iyi fikirler ve gerçek çözümler çay-kahve eşliğinde yüz yüze konuşunca ortaya çıkıyor. Kampüsteyiz, masamıza uğra; aklındakileri içtenlikle dinleyelim, birlikte çözelim.",
-                ctaComeToTable: "Masaya Gel / Kahve İçelim",
+                heroTitleLine2: " masasına uğra!",
+                heroDesc: "En iyi fikirler ve gerçek çözümler yan yana oturup samimiyetle konuşunca ortaya çıkıyor. Kampüsteyiz, masamıza uğra; aklındakileri içtenlikle dinleyelim, birlikte çözelim.",
+                ctaComeToTable: "Masaya Uğra / Sohbet Edelim",
                 ctaVisitMe: "Gelemiyorsan Biz Sana Uğrayalım",
                 statTalksLabel: "Yüz Yüze Sohbet",
                 statEchoesLabel: "Kampüs Yankısı",
@@ -637,8 +635,8 @@
                 promiseDesc: "Kapalı kapılar ardında karar alan bir konsey yerine; her hafta açık masa kuran, toplanan her yankının hesabını şeffafça veren ve öğrenciyi gerçekten dinleyen bir ekip için buradayız.",
                 footerTagline: "Yüz yüze dinliyoruz, birlikte yankılanıyoruz.",
                 footerDisclaimer: "TED Üniversitesi Öğrenci Konseyi Seçim Kampanyası",
-                modalMeetupTitle: "Masaya Gel / Kahve İçelim",
-                modalMeetupDesc: "Resmiyet yok! İsmini veya bölümünü bırak, uğradığında çayını hazırlayalım.",
+                modalMeetupTitle: "Masaya Uğra / Sohbet Edelim",
+                modalMeetupDesc: "Resmiyet yok! İsmini veya bölümünü bırak, uğradığında seni güler yüzle karşılayalım.",
                 labelNameOpt: "Adın veya Lakabın (İsteğe bağlı)",
                 labelSpotSelect: "Hangi Noktaya Uğrayacaksın?",
                 labelTopicTag: "Ne Konuşalım?",
@@ -658,17 +656,17 @@
                 spokenWith: "arkadaşımızla yüz yüze konuşuldu"
             },
             en: {
-                navSubtitle: "Grab a tea with us, let's chat in person!",
+                navSubtitle: "Your voice, the echo of campus!",
                 navWhere: "Where Are We?",
                 navEchoes: "Field Echoes",
                 navSpots: "Campus Map",
                 navPromise: "Our Promise",
                 heroPill: "TEDU Student Council Candidate Team • @yankitedu",
-                heroTitleLine1: "We're on campus, tea is ready;",
+                heroTitleLine1: "We're on campus, all ears;",
                 heroTitleHighlight: "“YANKI”",
-                heroTitleLine2: " table is waiting!",
-                heroDesc: "The best ideas and real solutions happen when we talk side by side over tea or coffee. We’re on campus—drop by our table so we can listen face-to-face and solve things together.",
-                ctaComeToTable: "Pull Up a Chair / Grab Coffee",
+                heroTitleLine2: " table is open!",
+                heroDesc: "The best ideas and real solutions happen when we sit side by side and talk openly. We’re on campus—drop by our table so we can listen face-to-face and solve things together.",
+                ctaComeToTable: "Drop By the Table / Let's Chat",
                 ctaVisitMe: "Can't Leave? We'll Come to You",
                 statTalksLabel: "Face-to-Face Chats",
                 statEchoesLabel: "Campus Echoes",
@@ -691,8 +689,8 @@
                 promiseDesc: "Instead of a council behind closed doors, we're building a team that sets up an open table every week, reports back transparently, and truly listens.",
                 footerTagline: "Listening face-to-face, echoing together.",
                 footerDisclaimer: "TED University Student Council Election Campaign",
-                modalMeetupTitle: "Pull Up a Chair / Grab Coffee",
-                modalMeetupDesc: "Zero formality! Drop your name or major so we can have tea ready when you swing by.",
+                modalMeetupTitle: "Drop By the Table / Let's Chat",
+                modalMeetupDesc: "Zero formality! Drop your name or major so we can welcome you when you swing by.",
                 labelNameOpt: "Your Name or Nickname (Optional)",
                 labelSpotSelect: "Which Spot Are You Visiting?",
                 labelTopicTag: "What Should We Chat About?",
@@ -718,10 +716,10 @@
                 time: "12:30 – 17:30",
                 titleTr: "D Blok Giriş",
                 titleEn: "D Block Entrance",
-                descTr: "Termosta sıcak çayımız ve not defterlerimiz hazır! Ders arası 5 dakikanı ayır, fakültende neleri değiştirebileceğimizi beraber konuşalım.",
-                descEn: "Hot tea and field notebooks are ready! Take 5 minutes between classes so we can chat eye-to-eye about what to improve in your faculty.",
-                treatTr: "☕ Çay & kurabiye bizden",
-                treatEn: "☕ Free tea & cookies"
+                descTr: "Not defterlerimiz açık, ekibimizle buradayız! Ders arası 5 dakikanı ayır, fakültende neleri değiştirebileceğimizi beraber konuşalım.",
+                descEn: "Field notebooks are open and our team is right here! Take 5 minutes between classes so we can chat eye-to-eye about what to improve in your faculty.",
+                treatTr: "🤝 Samimi sohbet & açık mikrofon",
+                treatEn: "🤝 Friendly chat & open mic"
             },
             {
                 time: "14:00 – 18:00",
@@ -729,8 +727,8 @@
                 titleEn: "Library Entrance Table",
                 descTr: "Vize-final yoğunluğu, grup odası rezervasyonları ve priz noktaları üzerine kütüphaneden çıkan arkadaşlarımızla birebir sohbet ediyoruz.",
                 descEn: "Chatting face-to-face with students leaving the library about exam-week capacity, group study rooms, and power outlets.",
-                treatTr: "🍫 Kahve molası ikramı",
-                treatEn: "🍫 Study-break coffee treats"
+                treatTr: "📝 Kütüphane önerilerini not alıyoruz",
+                treatEn: "📝 Logging your library ideas"
             },
             {
                 time: "11:30 – 15:30",
@@ -747,12 +745,11 @@
                 titleEn: "Grass Amphitheater",
                 descTr: "Öğrenci toplulukları, kampüs şenlikleri ve sosyal yaşam fikirleri için Çim Amfi’de rahat bir sohbet halkası kurduk.",
                 descEn: "Hanging out at the Grass Amphitheater for relaxed conversations about student clubs, campus festivals, and social life.",
-                treatTr: "🎶 Müzik & sohbet",
-                treatEn: "🎶 Chill music & chats"
+                treatTr: "🌿 Kampüs yaşamı & kulüp sohbeti",
+                treatEn: "🌿 Campus life & club chats"
             }
         ];
 
-        // Başlangıçta 0'dan başlar (Google E-Tablo'ya eklediğiniz notlar otomatik gelir)
         let fieldLogs = [];
 
         const campusZones = [
@@ -824,8 +821,10 @@
             }
 
             try {
-                const res = await fetch(GOOGLE_SCRIPT_URL);
-                const data = await res.json();
+                const res = await fetch(GOOGLE_SCRIPT_URL, { redirect: "follow" });
+                const text = await res.text();
+                const data = JSON.parse(text);
+
                 if (data.status === "ok") {
                     badge.className = "hidden lg:inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-900";
                     badgeText.textContent = "Canlı E-Tablo Bağlı";
@@ -845,12 +844,12 @@
                             locationEn: n.locEn || n.locTr,
                             dateTr: n.timeTr || "Bugün",
                             dateEn: n.timeEn || "Today",
-                            peopleCount: Number(n.talkedCount) || 1,
+                            peopleCount: Number(n.talkedCount) || 0,
                             categoryTr: n.tagTr || "Saha Notu",
                             categoryEn: n.tagEn || n.tagTr || "Field Note",
                             textTr: n.descTr || n.titleTr,
                             textEn: n.descEn || n.titleEn || n.descTr,
-                            echoes: Number(n.echoes) || 1,
+                            echoes: Number(n.echoes) || 0,
                             echoed: echoedIds.includes(String(n.id)),
                             timestamp: data.notes.length - idx
                         }));
@@ -869,9 +868,12 @@
             if (!GOOGLE_SCRIPT_URL) return { status: "demo" };
             const res = await fetch(GOOGLE_SCRIPT_URL, {
                 method: "POST",
+                redirect: "follow",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify(payload)
             });
-            return await res.json();
+            const text = await res.text();
+            return JSON.parse(text);
         }
 
         function recalculateStats() {
@@ -881,7 +883,6 @@
             document.getElementById('statEchoes').textContent = totalEchoes;
         }
 
-        // ==================== LANGUAGE SWITCHER ====================
         function toggleLanguage() {
             currentLang = currentLang === 'tr' ? 'en' : 'tr';
             document.documentElement.lang = currentLang;
@@ -966,13 +967,13 @@
             if (fieldLogs.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full rounded-3xl border-2 border-dashed border-[#0F213E]/20 bg-white/80 p-8 sm:p-10 text-center space-y-3">
-                        <div class="text-3xl">☕</div>
+                        <div class="text-3xl">🔊</div>
                         <h3 class="font-display text-lg font-extrabold text-[#0F213E]">
                             ${currentLang === 'tr' ? 'Saha Defterimiz Yeni Açıldı!' : 'Our Field Notebook Just Opened!'}
                         </h3>
                         <p class="text-sm text-[#0F213E]/75 max-w-md mx-auto font-medium">
                             ${currentLang === 'tr'
-                                ? 'Kampüste yüz yüze konuştuğumuz ilk arkadaşlarımızın sohbet notlarını birazdan buraya eklemeye başlıyoruz. Masamıza gelip ilk yankıyı sen başlatabilirsin!'
+                                ? 'Kampüste yüz yüze konuştuğumuz ilk arkadaşlarımızın sohbet notlarını birazdan buraya eklemeye başlıyoruz. Masamıza uğrayıp ilk yankıyı sen başlatabilirsin!'
                                 : 'We are logging the very first face-to-face conversations from campus right here. Swing by our table to start the first echo!'}
                         </p>
                     </div>
@@ -1128,10 +1129,10 @@
             closeModal('meetupModal');
             e.target.reset();
             showToast(
-                currentLang === 'tr' ? `Harika ${display}, bekliyoruz! ☕` : `Awesome ${display}, see you soon! ☕`,
+                currentLang === 'tr' ? `Harika ${display}, bekliyoruz! 👋` : `Awesome ${display}, see you soon! 👋`,
                 currentLang === 'tr'
-                    ? `${spot} noktasındaki masamıza haber verdik. Çayın hazır!`
-                    : `We let our team at ${spot} know. Tea is ready!`
+                    ? `${spot} noktasındaki masamıza haber verdik. Görüşmek üzere!`
+                    : `We let our team at ${spot} know. See you there!`
             );
         }
 
