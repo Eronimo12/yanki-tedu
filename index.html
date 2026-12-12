@@ -228,7 +228,7 @@
 
                 <!-- Live Campus Radar -->
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-3xl border-2 border-white/25 bg-[#FAF8F5] p-6 sm:p-7 text-[#0F213E] shadow-2xl">
+                    <div id="radarCardContainer" class="relative rounded-3xl border-2 border-white/25 bg-[#FAF8F5] p-6 sm:p-7 text-[#0F213E] shadow-2xl transition-all">
                         
                         <svg class="pointer-events-none absolute top-4 right-4 h-14 w-14 text-[#6D1D17]/20" viewBox="0 0 60 60" fill="none">
                             <path d="M15 10 C35 15, 45 25, 50 45" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
@@ -238,12 +238,12 @@
 
                         <div class="flex items-center justify-between gap-2 pb-4 border-b border-[#E5E0D8]">
                             <div class="flex items-center gap-2.5">
-                                <span class="relative flex h-3.5 w-3.5">
-                                    <span class="echo-ring absolute inline-flex h-full w-full rounded-full bg-[#6D1D17]"></span>
-                                    <span class="echo-ring-delay absolute inline-flex h-full w-full rounded-full bg-[#2B4C9B]"></span>
-                                    <span class="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#6D1D17]"></span>
+                                <span id="radarStatusDotWrapper" class="relative flex h-3.5 w-3.5">
+                                    <span id="radarStatusRing1" class="echo-ring absolute inline-flex h-full w-full rounded-full bg-[#6D1D17]"></span>
+                                    <span id="radarStatusRing2" class="echo-ring-delay absolute inline-flex h-full w-full rounded-full bg-[#2B4C9B]"></span>
+                                    <span id="radarStatusCore" class="relative inline-flex h-3.5 w-3.5 rounded-full bg-[#6D1D17]"></span>
                                 </span>
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#6D1D17]" data-i18n="radarLiveTag">
+                                <span id="radarLiveTagText" class="text-xs font-extrabold uppercase tracking-wider text-[#6D1D17]">
                                     ŞU AN KAMPÜSTEYİZ
                                 </span>
                             </div>
@@ -254,7 +254,7 @@
 
                         <div class="py-5 space-y-3">
                             <div class="flex items-center gap-2">
-                                <span class="text-2xl">📍</span>
+                                <span class="text-2xl" id="radarSpotEmoji">📍</span>
                                 <h2 class="font-display text-2xl font-extrabold text-[#0F213E]" id="radarSpotTitle">
                                     D Blok Giriş
                                 </h2>
@@ -271,7 +271,7 @@
                                         <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0F213E] text-xs font-extrabold text-white ring-2 ring-white">MC</span>
                                     </div>
                                     <div>
-                                        <p class="text-xs font-extrabold text-[#0F213E]" data-i18n="radarTeamText">Ekibimizle masadayız</p>
+                                        <p class="text-xs font-extrabold text-[#0F213E]" id="radarTeamText">Ekibimizle masadayız</p>
                                         <p class="text-[11px] text-[#6D1D17] font-semibold" id="radarTreatText">🤝 Yüz yüze sohbet & açık mikrofon</p>
                                     </div>
                                 </div>
@@ -429,8 +429,8 @@
     <!-- ==================== MODALS ==================== -->
 
     <!-- Modal 1: Masaya Uğra / Yüz Yüze Konuşalım -->
-    <div id="meetupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F213E]/65 p-4 backdrop-blur-sm">
-        <div class="relative w-full max-w-md rounded-3xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-6 sm:p-7 shadow-2xl">
+    <div id="meetupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F213E]/65 p-4 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-md rounded-3xl border-2 border-[#E5E0D8] bg-[#FAF8F5] p-6 sm:p-7 shadow-2xl my-8">
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2">
                     <span class="text-2xl">💬</span>
@@ -456,23 +456,55 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelTopicTag">Ne Konuşalım?</label>
-                    <div class="flex flex-wrap gap-1.5">
+                    <label class="block text-xs font-extrabold text-[#0F213E] mb-2" data-i18n="labelTopicTag">Ne Konuşalım?</label>
+                    <div class="flex flex-wrap gap-2">
                         <label class="cursor-pointer">
-                            <input type="radio" name="topicTag" value="Fakülte & Dersler" checked class="peer sr-only">
-                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagFaculty">Fakülte & Dersler</span>
+                            <input type="radio" name="topicTag" value="Kampüs" checked class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagCampus">Kampüs</span>
                         </label>
                         <label class="cursor-pointer">
-                            <input type="radio" name="topicTag" value="Kütüphane & Çalışma" class="peer sr-only">
-                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagLibrary">Kütüphane</span>
+                            <input type="radio" name="topicTag" value="Yemek" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagFood">Yemek</span>
                         </label>
                         <label class="cursor-pointer">
-                            <input type="radio" name="topicTag" value="Kulüpler & Etkinlik" class="peer sr-only">
-                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagClubs">Kulüpler</span>
+                            <input type="radio" name="topicTag" value="Dersler" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagClasses">Dersler</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Kütüphane" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagLibrary">Kütüphane</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Ulaşım" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagTransport">Ulaşım</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Hizmet" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagService">Hizmet</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Güvenlik" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagSecurity">Güvenlik</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Ücretler" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagFees">Ücretler</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Sosyal Hayat" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagSocial">Sosyal hayat</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Kulüpler" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagClubs">Kulüpler</span>
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="topicTag" value="Sadece Tanışmaya!" class="peer sr-only">
-                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white" data-i18n="tagHi">Sadece Tanışmaya 👋</span>
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagHi">Sadece Tanışmaya 👋</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="topicTag" value="Diğer" class="peer sr-only">
+                            <span class="inline-block rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0F213E] peer-checked:border-[#6D1D17] peer-checked:bg-[#6D1D17] peer-checked:text-white transition-all" data-i18n="tagOther">Diğer</span>
                         </label>
                     </div>
                 </div>
@@ -503,7 +535,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelTopicShort">Kısaca Konumuz Ne?</label>
-                    <input type="text" id="visitTopic" required placeholder="Örn: Ring saatleri, priz sorunu, kulüp odası..." class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm focus:border-[#2B4C9B] focus:outline-none">
+                    <input type="text" id="visitTopic" required placeholder="Örn: Yemekhane, güvenlik, ring saatleri..." class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3.5 py-2.5 text-sm focus:border-[#2B4C9B] focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold text-[#0F213E] mb-1" data-i18n="labelContactHandle">Instagram Kullanıcı Adın veya İsmin</label>
@@ -527,7 +559,7 @@
                 <button onclick="closeModal('teamAdminModal')" class="rounded-full p-1.5 text-[#0F213E]/50 hover:bg-white hover:text-[#0F213E] cursor-pointer">✕</button>
             </div>
             <p class="text-xs text-[#0F213E]/75 mb-4 font-medium">
-                Sahadayken ana sayfadaki canlı konumunuzu güncelleyin veya yüz yüze konuştuğunuz yeni sohbet notunu Google E-Tablo'ya kaydedin.
+                Kampüste olup olmadığınızı, canlı konumunuzu güncelleyin veya yüz yüze konuştuğunuz yeni sohbet notunu Google E-Tablo'ya kaydedin.
             </p>
 
             <div class="mb-5 rounded-2xl bg-white border border-[#E5E0D8] p-3.5">
@@ -535,22 +567,39 @@
                 <input type="password" id="adminPinInput" placeholder="Ekip şifresini girin..." class="w-full rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] px-3.5 py-2 text-sm focus:border-[#2B4C9B] focus:outline-none">
             </div>
 
+            <!-- 1. Kampüste Olup Olmadığımız + Canlı Konum Güncelleme -->
             <form onsubmit="handleAdminLocationUpdate(event)" class="mb-6 pb-6 border-b border-[#E5E0D8] space-y-3">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#2B4C9B]">1. Şu An Kampüste Neredeyiz? Güncelle</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <select id="adminActiveStop" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs font-bold text-[#0F213E]">
-                        <option value="d-blok">📍 D Blok Giriş</option>
-                        <option value="kutuphane">📚 Kütüphane Önü Masası</option>
-                        <option value="ahmet-ersan">🏛️ Ahmet Ersan Fuaye</option>
-                        <option value="cim-amfi">🌿 Çim Amfi</option>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#2B4C9B]">1. Kampüs Durumumuz & Canlı Konum</h4>
+                
+                <div>
+                    <label class="block text-[11px] font-bold text-[#0F213E] mb-1">Şu An Kampüste Miyiz?</label>
+                    <select id="adminPresenceStatus" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2.5 text-xs font-extrabold text-[#0F213E] focus:border-[#2B4C9B] focus:outline-none">
+                        <option value="online">🟢 Evet, Şu An Kampüsteyiz (Masadayız)</option>
+                        <option value="offline">🔴 Şu An Kampüste / Masada Değiliz</option>
                     </select>
-                    <input type="text" id="adminCustomNote" placeholder="İsteğe bağlı saat/not (Örn: 17:00'ye kadar)" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#0F213E] mb-1">Aktif / Sıradaki Durak</label>
+                        <select id="adminActiveStop" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs font-bold text-[#0F213E]">
+                            <option value="d-blok">📍 D Blok Giriş</option>
+                            <option value="kutuphane">📚 Kütüphane Önü Masası</option>
+                            <option value="ahmet-ersan">🏛️ Ahmet Ersan Fuaye</option>
+                            <option value="cim-amfi">🌿 Çim Amfi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#0F213E] mb-1">Saat / Durum Notu</label>
+                        <input type="text" id="adminCustomNote" placeholder="Örn: 17:00'ye kadar veya Yarın 12:30" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs">
+                    </div>
                 </div>
                 <button type="submit" class="w-full rounded-xl bg-[#2B4C9B] py-2.5 text-xs font-extrabold text-white hover:bg-[#213C7E] transition-colors cursor-pointer">
-                    Canlı Konumu Herkeste Güncelle
+                    Durumu ve Konumu Herkeste Güncelle
                 </button>
             </form>
 
+            <!-- 2. Yeni Saha Notu Ekle -->
             <form onsubmit="handleAddNoteSubmit(event)" class="space-y-3">
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#6D1D17]">2. Yeni Saha Sohbet Notu Ekle</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -559,8 +608,20 @@
                         <input type="text" id="noteLocationInput" required value="D Blok Giriş" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-[#0F213E] mb-1">Konu Etiketi (Kütüphane, Yemekhane, D Blok vb.)</label>
-                        <input type="text" id="noteTagInput" required value="Kampüs & Yaşam" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs">
+                        <label class="block text-[11px] font-bold text-[#0F213E] mb-1">Konu Etiketi</label>
+                        <select id="noteTagInput" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs font-bold text-[#0F213E]">
+                            <option value="Kampüs">Kampüs</option>
+                            <option value="Yemek">Yemek</option>
+                            <option value="Dersler">Dersler</option>
+                            <option value="Kütüphane">Kütüphane</option>
+                            <option value="Ulaşım">Ulaşım</option>
+                            <option value="Hizmet">Hizmet</option>
+                            <option value="Güvenlik">Güvenlik</option>
+                            <option value="Ücretler">Ücretler</option>
+                            <option value="Sosyal hayat">Sosyal hayat</option>
+                            <option value="Kulüpler">Kulüpler</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
                     </div>
                 </div>
                 <div>
@@ -592,6 +653,8 @@
         let currentLang = 'tr';
         let currentRadarIndex = 0;
         let activeZoneIndex = 0;
+        let isTeamPresent = true; // true = Kampüsteyiz, false = Şu An Masada Değiliz
+        let customStatusOverride = "";
 
         const stopKeyToIndex = {
             'd-blok': 0,
@@ -617,8 +680,6 @@
                 statTalksLabel: "Yüz Yüze Sohbet",
                 statEchoesLabel: "Kampüs Yankısı",
                 statFacultiesLabel: "Fakülte Turu",
-                radarLiveTag: "ŞU AN KAMPÜSTEYİZ",
-                radarTeamText: "Ekibimizle masadayız",
                 radarQuickBtn: "Geliyorum!",
                 radarSwitchHint: "Bugünkü Diğer Duraklarımızı Gör:",
                 echoBadge: "Kampüsten Gerçek Sohbet Notları",
@@ -640,10 +701,18 @@
                 labelNameOpt: "Adın veya Lakabın (İsteğe bağlı)",
                 labelSpotSelect: "Hangi Noktaya Uğrayacaksın?",
                 labelTopicTag: "Ne Konuşalım?",
-                tagFaculty: "Fakülte & Dersler",
+                tagCampus: "Kampüs",
+                tagFood: "Yemek",
+                tagClasses: "Dersler",
                 tagLibrary: "Kütüphane",
+                tagTransport: "Ulaşım",
+                tagService: "Hizmet",
+                tagSecurity: "Güvenlik",
+                tagFees: "Ücretler",
+                tagSocial: "Sosyal hayat",
                 tagClubs: "Kulüpler",
                 tagHi: "Sadece Tanışmaya 👋",
+                tagOther: "Diğer",
                 btnConfirmMeetup: "Haber Ver, Geliyorum!",
                 modalVisitTitle: "Biz Sana Uğrayalım (5 Dk)",
                 modalVisitDesc: "Laboratuvardan, stüdyodan ya da dersten çıkamıyorsan sorun değil! Nerede olduğunu yaz, bir ekip arkadaşımız yanına gelsin.",
@@ -671,8 +740,6 @@
                 statTalksLabel: "Face-to-Face Chats",
                 statEchoesLabel: "Campus Echoes",
                 statFacultiesLabel: "Faculty Tour",
-                radarLiveTag: "LIVE ON CAMPUS NOW",
-                radarTeamText: "Team at the table",
                 radarQuickBtn: "I'm Coming!",
                 radarSwitchHint: "Check Today's Other Campus Stops:",
                 echoBadge: "Real Campus Chat Notes",
@@ -694,10 +761,18 @@
                 labelNameOpt: "Your Name or Nickname (Optional)",
                 labelSpotSelect: "Which Spot Are You Visiting?",
                 labelTopicTag: "What Should We Chat About?",
-                tagFaculty: "Faculty & Classes",
+                tagCampus: "Campus",
+                tagFood: "Dining",
+                tagClasses: "Classes",
                 tagLibrary: "Library",
+                tagTransport: "Transit",
+                tagService: "Services",
+                tagSecurity: "Security",
+                tagFees: "Fees",
+                tagSocial: "Social life",
                 tagClubs: "Clubs",
                 tagHi: "Just Saying Hi 👋",
+                tagOther: "Other",
                 btnConfirmMeetup: "Let Team Know I'm Coming!",
                 modalVisitTitle: "We'll Come to You (5 Mins)",
                 modalVisitDesc: "Stuck in a lab, studio, or between classes? Tell us where you are and a teammate will come chat face-to-face for 5 minutes.",
@@ -713,6 +788,7 @@
 
         const radarSpots = [
             {
+                emoji: "📍",
                 time: "12:30 – 17:30",
                 titleTr: "D Blok Giriş",
                 titleEn: "D Block Entrance",
@@ -722,6 +798,7 @@
                 treatEn: "🤝 Face-to-face chat & open mic"
             },
             {
+                emoji: "📚",
                 time: "14:00 – 18:00",
                 titleTr: "Kütüphane Önü Masası",
                 titleEn: "Library Entrance Table",
@@ -731,6 +808,7 @@
                 treatEn: "📝 Logging your library ideas"
             },
             {
+                emoji: "🏛️",
                 time: "11:30 – 15:30",
                 titleTr: "Ahmet Ersan Fuaye",
                 titleEn: "Ahmet Ersan Foyer",
@@ -740,6 +818,7 @@
                 treatEn: "💬 Face-to-face open-mic chat"
             },
             {
+                emoji: "🌿",
                 time: "15:00 – 17:30",
                 titleTr: "Çim Amfi",
                 titleEn: "Grass Amphitheater",
@@ -755,11 +834,57 @@
         const campusZones = [
             { icon: "📚", nameTr: "Kütüphane", nameEn: "Library", keywords: ["kütüphane", "library", "çalışma", "priz", "oda"] },
             { icon: "🍽️", nameTr: "Yemekhane", nameEn: "Dining", keywords: ["yemek", "yemekhane", "kantin", "kafe", "dining"] },
-            { icon: "💻", nameTr: "D Blok & Lablar", nameEn: "Block D & Labs", keywords: ["d blok", "lab", "derslik", "fakülte", "mühendislik"] },
+            { icon: "💻", nameTr: "D Blok & Lablar", nameEn: "Block D & Labs", keywords: ["d blok", "lab", "derslik", "fakülte", "dersler", "mühendislik"] },
             { icon: "🚌", nameTr: "Ring & Ulaşım", nameEn: "Shuttle", keywords: ["ring", "ulaşım", "otobüs", "shuttle", "sefer"] },
-            { icon: "🎭", nameTr: "Kulüp Alanları", nameEn: "Club Spaces", keywords: ["kulüp", "topluluk", "etkinlik", "club"] },
-            { icon: "🌿", nameTr: "Çim Amfi", nameEn: "Grass Amphitheater", keywords: ["çim", "amfi", "bahçe", "açık alan", "müzik"] }
+            { icon: "🛡️", nameTr: "Hizmet & Güvenlik", nameEn: "Services & Security", keywords: ["hizmet", "güvenlik", "ücret", "ücretler", "kampüs"] },
+            { icon: "🌿", nameTr: "Sosyal Hayat & Amfi", nameEn: "Social & Amphitheater", keywords: ["çim", "amfi", "sosyal", "kulüp", "topluluk", "etkinlik"] }
         ];
+
+        function applyPresenceUI() {
+            const liveTag = document.getElementById('radarLiveTagText');
+            const ring1 = document.getElementById('radarStatusRing1');
+            const ring2 = document.getElementById('radarStatusRing2');
+            const core = document.getElementById('radarStatusCore');
+            const spotEmoji = document.getElementById('radarSpotEmoji');
+            const spotTitle = document.getElementById('radarSpotTitle');
+            const spotDesc = document.getElementById('radarSpotDesc');
+            const teamText = document.getElementById('radarTeamText');
+            const treatText = document.getElementById('radarTreatText');
+            const timeSlot = document.getElementById('radarTimeSlot');
+
+            const spot = radarSpots[currentRadarIndex];
+
+            if (isTeamPresent) {
+                liveTag.textContent = currentLang === 'tr' ? "ŞU AN KAMPÜSTEYİZ" : "LIVE ON CAMPUS NOW";
+                liveTag.className = "text-xs font-extrabold uppercase tracking-wider text-[#6D1D17]";
+                ring1.classList.remove('hidden');
+                ring2.classList.remove('hidden');
+                core.className = "relative inline-flex h-3.5 w-3.5 rounded-full bg-[#6D1D17]";
+
+                spotEmoji.textContent = spot.emoji;
+                spotTitle.textContent = currentLang === 'tr' ? spot.titleTr : spot.titleEn;
+                spotDesc.textContent = currentLang === 'tr' ? spot.descTr : spot.descEn;
+                teamText.textContent = currentLang === 'tr' ? "Ekibimizle masadayız" : "Team at the table";
+                treatText.textContent = currentLang === 'tr' ? spot.treatTr : spot.treatEn;
+                timeSlot.textContent = customStatusOverride || spot.time;
+            } else {
+                liveTag.textContent = currentLang === 'tr' ? "ŞU AN MASADA DEĞİLİZ" : "NOT AT THE TABLE RIGHT NOW";
+                liveTag.className = "text-xs font-extrabold uppercase tracking-wider text-[#0F213E]/60";
+                ring1.classList.add('hidden');
+                ring2.classList.add('hidden');
+                core.className = "relative inline-flex h-3.5 w-3.5 rounded-full bg-slate-400";
+
+                const nextSpotName = currentLang === 'tr' ? spot.titleTr : spot.titleEn;
+                spotEmoji.textContent = "⏳";
+                spotTitle.textContent = currentLang === 'tr' ? "Şu An Kampüs Masamız Kapalı" : "Campus Table Currently Closed";
+                spotDesc.textContent = currentLang === 'tr'
+                    ? `Şu an sahada değiliz. Bir sonraki durağımız (${nextSpotName}) için aşağıdan not bırakabilir veya "Biz Sana Uğrayalım" formundan bize ulaşabilirsin!`
+                    : `We're not at the table right now. Leave a note below for our next stop (${nextSpotName}) or reach out via "We'll Come to You"!`;
+                teamText.textContent = currentLang === 'tr' ? "Sıradaki durak hazırlanıyor" : "Preparing next campus stop";
+                treatText.textContent = currentLang === 'tr' ? `📍 Sıradaki nokta: ${nextSpotName}` : `📍 Next spot: ${nextSpotName}`;
+                timeSlot.textContent = customStatusOverride || (currentLang === 'tr' ? "Mola / Ders Arası" : "Break / Between Classes");
+            }
+        }
 
         // ==================== GOOGLE SHEETS SYNC ====================
         async function fetchLiveSheetData() {
@@ -782,11 +907,21 @@
                     badgeText.textContent = "Canlı E-Tablo Bağlı";
 
                     if (data.activeStop && stopKeyToIndex[data.activeStop] !== undefined) {
-                        selectRadarSpot(stopKeyToIndex[data.activeStop]);
+                        currentRadarIndex = stopKeyToIndex[data.activeStop];
                     }
-                    if (data.customStatus) {
-                        document.getElementById('radarTimeSlot').textContent = data.customStatus;
+
+                    // Eğer customStatus "[OFFLINE]" ön ekiyle kaydedildiyse pasif moda geç
+                    if (data.customStatus && data.customStatus.startsWith("[OFFLINE]")) {
+                        isTeamPresent = false;
+                        customStatusOverride = data.customStatus.replace("[OFFLINE]", "").trim();
+                        document.getElementById('adminPresenceStatus').value = "offline";
+                    } else {
+                        isTeamPresent = true;
+                        customStatusOverride = data.customStatus || "";
+                        document.getElementById('adminPresenceStatus').value = "online";
                     }
+
+                    selectRadarSpot(currentRadarIndex);
 
                     if (Array.isArray(data.notes)) {
                         const echoedIds = JSON.parse(localStorage.getItem('yanki_echoed_ids') || '[]');
@@ -872,11 +1007,7 @@
 
         function selectRadarSpot(index) {
             currentRadarIndex = index;
-            const spot = radarSpots[index];
-            document.getElementById('radarTimeSlot').textContent = spot.time;
-            document.getElementById('radarSpotTitle').textContent = currentLang === 'tr' ? spot.titleTr : spot.titleEn;
-            document.getElementById('radarSpotDesc').textContent = currentLang === 'tr' ? spot.descTr : spot.descEn;
-            document.getElementById('radarTreatText').textContent = currentLang === 'tr' ? spot.treatTr : spot.treatEn;
+            applyPresenceUI();
 
             const buttons = document.querySelectorAll('.radar-spot-btn');
             buttons.forEach((btn, idx) => {
@@ -1134,14 +1265,20 @@
         async function handleAdminLocationUpdate(e) {
             e.preventDefault();
             const pin = document.getElementById('adminPinInput').value.trim();
+            const presence = document.getElementById('adminPresenceStatus').value;
             const activeStop = document.getElementById('adminActiveStop').value;
-            const customStatus = document.getElementById('adminCustomNote').value.trim();
+            const rawNote = document.getElementById('adminCustomNote').value.trim();
+
+            const presentNow = (presence === "online");
+            const payloadCustomStatus = presentNow
+                ? rawNote
+                : `[OFFLINE] ${rawNote}`;
 
             const resp = await postToSheet({
                 action: "updateLocation",
                 pin: pin,
                 activeStop: activeStop,
-                customStatus: customStatus
+                customStatus: payloadCustomStatus.trim()
             });
 
             if (resp && resp.status === "error") {
@@ -1149,14 +1286,20 @@
                 return;
             }
 
+            isTeamPresent = presentNow;
+            customStatusOverride = rawNote;
+
             if (stopKeyToIndex[activeStop] !== undefined) {
                 selectRadarSpot(stopKeyToIndex[activeStop]);
+            } else {
+                applyPresenceUI();
             }
-            if (customStatus) {
-                document.getElementById('radarTimeSlot').textContent = customStatus;
-            }
+
             closeModal('teamAdminModal');
-            showToast("Canlı Konum Güncellendi 📍", "Artık siteye giren herkes yeni durak bilginizi görüyor.");
+            showToast(
+                presentNow ? "Kampüsteyiz Durumu Aktif 🟢" : "Masada Değiliz Durumu Aktif 🔴",
+                "Ana sayfadaki canlı kart tüm ziyaretçiler için güncellendi."
+            );
         }
 
         async function handleAddNoteSubmit(e) {
