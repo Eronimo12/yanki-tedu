@@ -62,61 +62,38 @@
         }
 
         @keyframes echoWaveExpand {
-            0% {
-                transform: scale(0.85);
-                opacity: 0.75;
-            }
-            100% {
-                transform: scale(2.1);
-                opacity: 0;
-            }
+            0% { transform: scale(0.85); opacity: 0.75; }
+            100% { transform: scale(2.1); opacity: 0; }
         }
 
-        .echo-ring {
-            animation: echoWaveExpand 2.8s infinite cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .echo-ring-delay {
-            animation: echoWaveExpand 2.8s infinite cubic-bezier(0.16, 1, 0.3, 1) 1.1s;
-        }
+        .echo-ring { animation: echoWaveExpand 2.8s infinite cubic-bezier(0.16, 1, 0.3, 1); }
+        .echo-ring-delay { animation: echoWaveExpand 2.8s infinite cubic-bezier(0.16, 1, 0.3, 1) 1.1s; }
 
         @keyframes clickEchoBurst {
-            0% {
-                box-shadow: 0 0 0 0 rgba(109, 29, 23, 0.55), 0 0 0 0 rgba(43, 76, 155, 0.35);
-            }
-            100% {
-                box-shadow: 0 0 0 14px rgba(109, 29, 23, 0), 0 0 0 26px rgba(43, 76, 155, 0);
-            }
+            0% { box-shadow: 0 0 0 0 rgba(109, 29, 23, 0.55), 0 0 0 0 rgba(43, 76, 155, 0.35); }
+            100% { box-shadow: 0 0 0 14px rgba(109, 29, 23, 0), 0 0 0 26px rgba(43, 76, 155, 0); }
         }
 
-        .echo-burst {
-            animation: clickEchoBurst 0.65s ease-out;
-        }
+        .echo-burst { animation: clickEchoBurst 0.65s ease-out; }
 
         @keyframes floatStar {
             0%, 100% { transform: rotate(-6deg) scale(1); }
             50% { transform: rotate(4deg) scale(1.06); }
         }
 
-        .sketch-star-float {
-            animation: floatStar 5s ease-in-out infinite;
-        }
+        .sketch-star-float { animation: floatStar 5s ease-in-out infinite; }
     </style>
 </head>
 <body class="antialiased selection:bg-[#6D1D17] selection:text-white">
 
     <script>
-        // =========================================================================
-        // GOOGLE APPS SCRIPT WEB UYGULAMASI BAĞLANTINI BURAYA YAPIŞTIR:
-        // Örnek: const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycb.../exec";
-        // =========================================================================
-       const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxClgeQvNtJKc9u9NgjX14Vy599rnMRoA056lOXmjoznG4jC_74MqWfND2GepEHkHj9kA/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxClgeQvNtJKc9u9NgjX14Vy599rnMRoA056lOXmjoznG4jC_74MqWfND2GepEHkHj9kA/exec";
     </script>
 
     <!-- ==================== TOP NAVIGATION BAR ==================== -->
     <header class="sticky top-0 z-40 border-b border-[#E5E0D8] bg-[#FAF8F5]/95 backdrop-blur-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
             
-            <!-- Exact YANKI team Vector Badge Logo -->
             <a href="#" class="flex items-center gap-3 group">
                 <div class="relative flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                     <svg class="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="YANKI team Logo">
@@ -144,7 +121,6 @@
                 </div>
             </a>
 
-            <!-- Warm Friendly Navigation Links -->
             <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-[#0F213E]/80">
                 <a href="#neredeyiz" class="hover:text-[#6D1D17] transition-colors" data-i18n="navWhere">Şu An Neredeyiz?</a>
                 <a href="#saha-yankilari" class="hover:text-[#6D1D17] transition-colors" data-i18n="navEchoes">Saha Yankıları</a>
@@ -152,15 +128,12 @@
                 <a href="#sozumuz" class="hover:text-[#6D1D17] transition-colors" data-i18n="navPromise">Sözümüz</a>
             </nav>
 
-            <!-- Right Actions: Sync Badge, Team Admin, Instagram & TR/EN Toggle -->
             <div class="flex items-center gap-2">
-                <!-- Live Sync Status Indicator -->
-                <span id="syncBadge" class="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">
-                    <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                    <span id="syncBadgeText">Demo Modu</span>
+                <span id="syncBadge" class="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-900">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                    <span id="syncBadgeText">Bağlanıyor...</span>
                 </span>
 
-                <!-- Team Admin Button -->
                 <button onclick="openModal('teamAdminModal')" class="inline-flex items-center gap-1 rounded-full border border-[#E5E0D8] bg-white px-3 py-1.5 text-xs font-bold text-[#0F213E] hover:border-[#2B4C9B] hover:text-[#2B4C9B] transition-all cursor-pointer" title="YANKI Ekip Yönetim Paneli">
                     <span>🔐</span>
                     <span class="hidden sm:inline">YANKI Ekip</span>
@@ -173,7 +146,6 @@
                     <span>@yankitedu</span>
                 </a>
 
-                <!-- Instant TR / EN Switcher -->
                 <button id="langToggle" onclick="toggleLanguage()" class="flex items-center gap-1.5 rounded-full border-2 border-[#0F213E] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0F213E] shadow-sm hover:bg-[#0F213E] hover:text-white active:scale-95 transition-all cursor-pointer">
                     <span id="langBadgeTR" class="text-[#6D1D17] underline decoration-2 underline-offset-2">TR</span>
                     <span class="opacity-40">/</span>
@@ -204,7 +176,6 @@
         <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
                 
-                <!-- Left Column -->
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0F213E]/60 px-4 py-1.5 text-xs font-bold tracking-wide text-[#FAF8F5] shadow-sm">
                         <span class="relative flex h-2.5 w-2.5">
@@ -238,13 +209,14 @@
                         </button>
                     </div>
 
+                    <!-- Starting from 0 Counters -->
                     <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4">
                         <div class="rounded-2xl bg-[#0F213E]/55 border border-white/15 p-3.5 sm:p-4">
-                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white" id="statTalks">164</div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white" id="statTalks">0</div>
                             <div class="text-xs sm:text-sm font-medium text-white/80" data-i18n="statTalksLabel">Yüz Yüze Sohbet</div>
                         </div>
                         <div class="rounded-2xl bg-[#0F213E]/55 border border-white/15 p-3.5 sm:p-4">
-                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white" id="statEchoes">312</div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white" id="statEchoes">0</div>
                             <div class="text-xs sm:text-sm font-medium text-white/80" data-i18n="statEchoesLabel">Kampüs Yankısı</div>
                         </div>
                         <div class="rounded-2xl bg-[#0F213E]/55 border border-white/15 p-3.5 sm:p-4">
@@ -254,7 +226,7 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Live Campus Radar -->
+                <!-- Live Campus Radar -->
                 <div class="lg:col-span-5">
                     <div class="relative rounded-3xl border-2 border-white/25 bg-[#FAF8F5] p-6 sm:p-7 text-[#0F213E] shadow-2xl">
                         
@@ -560,13 +532,11 @@
                 Sahadayken ana sayfadaki canlı konumunuzu güncelleyin veya yüz yüze konuştuğunuz yeni sohbet notunu Google E-Tablo'ya kaydedin.
             </p>
 
-            <!-- PIN Input -->
             <div class="mb-5 rounded-2xl bg-white border border-[#E5E0D8] p-3.5">
                 <label class="block text-xs font-extrabold text-[#0F213E] mb-1">Ekip Şifresi (Varsayılan: YANKI2026)</label>
                 <input type="password" id="adminPinInput" placeholder="Ekip şifresini girin..." class="w-full rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] px-3.5 py-2 text-sm focus:border-[#2B4C9B] focus:outline-none">
             </div>
 
-            <!-- Action A: Update Live Location -->
             <form onsubmit="handleAdminLocationUpdate(event)" class="mb-6 pb-6 border-b border-[#E5E0D8] space-y-3">
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#2B4C9B]">1. Şu An Kampüste Neredeyiz? Güncelle</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -583,7 +553,6 @@
                 </button>
             </form>
 
-            <!-- Action B: Add New Field Note -->
             <form onsubmit="handleAddNoteSubmit(event)" class="space-y-3">
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#6D1D17]">2. Yeni Saha Sohbet Notu Ekle</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -598,7 +567,7 @@
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-[#0F213E] mb-1">Kaç Arkadaşımızla Yüz Yüze Konuştuk?</label>
-                    <input type="number" id="notePeopleInput" min="1" max="200" value="8" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs">
+                    <input type="number" id="notePeopleInput" min="1" max="200" value="1" class="w-full rounded-xl border border-[#E5E0D8] bg-white px-3 py-2 text-xs">
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-[#0F213E] mb-1">Sohbet Özeti</label>
@@ -611,7 +580,6 @@
         </div>
     </div>
 
-    <!-- Custom Warm Toast Banner -->
     <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border-2 border-[#6D1D17] bg-[#0F213E] px-5 py-4 text-white shadow-2xl transition-all">
         <div class="flex items-start gap-3">
             <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6D1D17] text-sm font-bold text-white">🔊</span>
@@ -784,75 +752,14 @@
             }
         ];
 
-        let fieldLogs = [
-            {
-                id: "101",
-                locationTr: "Kütüphane Giriş Sohbeti",
-                locationEn: "Library Entrance Chat",
-                dateTr: "Bugün, 14:20",
-                dateEn: "Today, 14:20",
-                peopleCount: 19,
-                categoryTr: "Kütüphane & Çalışma",
-                categoryEn: "Library & Study",
-                textTr: "Grup çalışma odaları sistemde dolu görünüyor ama çoğu oda boş kalıyor. Rezervasyon saatinden 15 dk sonra giriş yapılmazsa odanın otomatik olarak diğer öğrencilere açılması çok isteniyor.",
-                textEn: "Group study rooms show as booked online while sitting empty. Students strongly want a 15-minute check-in rule so unused rooms automatically open up for others.",
-                echoes: 74,
-                echoed: false,
-                timestamp: 4
-            },
-            {
-                id: "102",
-                locationTr: "D Blok Giriş Masası",
-                locationEn: "D Block Entrance Table",
-                dateTr: "Dün, 13:15",
-                dateEn: "Yesterday, 13:15",
-                peopleCount: 26,
-                categoryTr: "Yemekhane & Beslenme",
-                categoryEn: "Dining & Food",
-                textTr: "12:00-13:30 arası yemekhane sırası yüzünden öğleden sonraki derse yetişmek zorlaşıyor. Hızlı sandviç/salata noktası ve daha fazla vegan/vejetaryen seçenek talep edildi.",
-                textEn: "Lunch lines between 12:00-13:30 make it tough to reach afternoon classes on time. Students asked for a grab-and-go express counter and more vegan/vegetarian options.",
-                echoes: 91,
-                echoed: false,
-                timestamp: 3
-            },
-            {
-                id: "103",
-                locationTr: "G Blok Mimarlık Stüdyo Katı",
-                locationEn: "Block G Architecture Studio",
-                dateTr: "2 Gün Önce",
-                dateEn: "2 Days Ago",
-                peopleCount: 15,
-                categoryTr: "Stüdyo & Lablar",
-                categoryEn: "Studios & Labs",
-                textTr: "Stüdyo masalarında priz çoklayıcıların yetersizliği ve gece geç saatlerde maket/proje çıkışı sonrası kampüs içi güvenli aydınlatma ile ring saatleri birebir konuşuldu.",
-                textEn: "We talked in person about the shortage of power strips at studio desks and safer campus lighting plus late shuttle options after night project sessions.",
-                echoes: 58,
-                echoed: false,
-                timestamp: 2
-            },
-            {
-                id: "104",
-                locationTr: "Çim Amfi Topluluk Buluşması",
-                locationEn: "Grass Amphitheater Club Meetup",
-                dateTr: "3 Gün Önce",
-                dateEn: "3 Days Ago",
-                peopleCount: 22,
-                categoryTr: "Kulüpler & Sosyal Yaşam",
-                categoryEn: "Clubs & Social Life",
-                textTr: "Öğrenci topluluklarının etkinlik afiş ve salon onay süreçlerinin çok uzadığı, ayrıca kulüp malzemeleri için ortak dolap/depo alanına ihtiyaç duyulduğu not alındı.",
-                textEn: "Student societies shared that event room approvals take too long and that clubs urgently need shared storage lockers for event materials.",
-                echoes: 67,
-                echoed: false,
-                timestamp: 1
-            }
-        ];
+        // Başlangıçta 0'dan başlar (Google E-Tablo'ya eklediğiniz notlar otomatik gelir)
+        let fieldLogs = [];
 
         const campusZones = [
             {
                 icon: "📚",
                 nameTr: "Kütüphane",
                 nameEn: "Library",
-                talksCount: 48,
                 issueTr: "Sınav dönemlerinde yer bulma stresi, gelinmeyen grup odası rezervasyonları ve ortak masalardaki priz azlığı.",
                 issueEn: "Finding seats during exam weeks, no-show group study room bookings, and limited power outlets at shared tables.",
                 planTr: "15 dakikalık QR check-in ile boş kalan odaları anında kullanıma açacağız; sınav haftalarında 7/24 açık kat sayısını ve çoklu priz istasyonlarını artıracağız.",
@@ -862,7 +769,6 @@
                 icon: "🍽️",
                 nameTr: "Yemekhane",
                 nameEn: "Dining",
-                talksCount: 54,
                 issueTr: "Öğle pik saatlerinde uzayan kasa kuyrukları, hızlı ve ekonomik atıştırmalık eksikliği ve porsiyon/fiyat dengesi.",
                 issueEn: "Long checkout queues during noon rush hours, lack of quick budget-friendly snacks, and portion/price balance.",
                 planTr: "Ders arasına yetişmek isteyenler için Express Sandviç/Salata noktası kurduracağız ve her ay Konsey–SKS Yemek Denetim Masası ile menüleri takip edeceğiz.",
@@ -872,7 +778,6 @@
                 icon: "💻",
                 nameTr: "D Blok & Lablar",
                 nameEn: "Block D & Labs",
-                talksCount: 35,
                 issueTr: "Bilgisayar laboratuvarlarındaki güncel yazılım lisansları ve bazı dersliklerdeki klima/havalandırma sorunları.",
                 issueEn: "Outdated software licenses in computer labs and HVAC/ventilation issues in several classrooms.",
                 planTr: "Her dönem başı fakülte temsilcilerimizle 'Lab & Yazılım Hazırlık Taraması' yapıp eksikleri dönem başlamadan yönetime çözdüreceğiz.",
@@ -882,7 +787,6 @@
                 icon: "🚌",
                 nameTr: "Ring & Ulaşım",
                 nameEn: "Shuttle",
-                talksCount: 31,
                 issueTr: "08:40 ve 17:15 ders giriş-çıkışlarındaki ring yığılmaları ile akşam kulüp etkinlikleri sonrası ulaşım belirsizliği.",
                 issueEn: "Shuttle crowding at 08:40 and 17:15 peaks and unclear transit schedules after evening club activities.",
                 planTr: "TEDÜ Mobil üzerinden canlı ring konum/doluluk takibi ve akşam 19:00–21:00 ek seferlerinin düzenli programa eklenmesini sağlayacağız.",
@@ -892,7 +796,6 @@
                 icon: "🎭",
                 nameTr: "Kulüp Alanları",
                 nameEn: "Club Spaces",
-                talksCount: 41,
                 issueTr: "Etkinlik izin süreçlerindeki bürokrasi, afiş/duyuru kısıtları ve toplulukların malzeme koyacak ortak alanı olmaması.",
                 issueEn: "Slow event approval bureaucracy, poster restrictions, and lack of shared storage space for student club gear.",
                 planTr: "Tek tıkla takip edilebilen şeffaf etkinlik onay takvimi ve topluluklar için randevulu ortak çalışma/depo odası tahsis edeceğiz.",
@@ -902,7 +805,6 @@
                 icon: "🌿",
                 nameTr: "Çim Amfi",
                 nameEn: "Grass Amphitheater",
-                talksCount: 29,
                 issueTr: "Açık alanda prizli çalışma masası azlığı, gölgelik oturma alanları ve kampüs içi akustik/müzik etkinlikleri talebi.",
                 issueEn: "Lack of outdoor tables with power outlets, shaded seating, and student-led acoustic/music gatherings.",
                 planTr: "Çim Amfi çevresine güneş enerjili şarj noktaları, rahat oturma birimleri ve her Cuma öğrenci müzisyenlere açık akustik sahne getireceğiz.",
@@ -935,7 +837,7 @@
                         document.getElementById('radarTimeSlot').textContent = data.customStatus;
                     }
 
-                    if (Array.isArray(data.notes) && data.notes.length > 0) {
+                    if (Array.isArray(data.notes)) {
                         const echoedIds = JSON.parse(localStorage.getItem('yanki_echoed_ids') || '[]');
                         fieldLogs = data.notes.map((n, idx) => ({
                             id: String(n.id),
@@ -957,6 +859,8 @@
                     }
                 }
             } catch (err) {
+                badge.className = "hidden lg:inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-2.5 py-1 text-[11px] font-bold text-rose-900";
+                badgeText.textContent = "Bağlantı Hatası";
                 console.warn("Google Sheets senkronizasyon hatası:", err);
             }
         }
@@ -971,8 +875,8 @@
         }
 
         function recalculateStats() {
-            const totalTalks = fieldLogs.reduce((acc, item) => acc + (Number(item.peopleCount) || 0), 92);
-            const totalEchoes = fieldLogs.reduce((acc, item) => acc + (Number(item.echoes) || 0), 22);
+            const totalTalks = fieldLogs.reduce((acc, item) => acc + (Number(item.peopleCount) || 0), 0);
+            const totalEchoes = fieldLogs.reduce((acc, item) => acc + (Number(item.echoes) || 0), 0);
             document.getElementById('statTalks').textContent = totalTalks;
             document.getElementById('statEchoes').textContent = totalEchoes;
         }
@@ -1012,7 +916,6 @@
             renderZoneSection();
         }
 
-        // ==================== RADAR SPOT SWITCHER ====================
         function selectRadarSpot(index) {
             currentRadarIndex = index;
             const spot = radarSpots[index];
@@ -1031,7 +934,6 @@
             });
         }
 
-        // ==================== FIELD ECHOES ====================
         async function toggleEcho(id) {
             const log = fieldLogs.find(l => String(l.id) === String(id));
             if (!log) return;
@@ -1046,8 +948,7 @@
                     localStorage.setItem('yanki_echoed_ids', JSON.stringify(echoedIds));
                 }
 
-                const echoStatEl = document.getElementById('statEchoes');
-                echoStatEl.textContent = parseInt(echoStatEl.textContent, 10) + 1;
+                recalculateStats();
                 renderFieldLogs();
 
                 setTimeout(() => {
@@ -1060,13 +961,31 @@
         }
 
         function renderFieldLogs() {
+            const grid = document.getElementById('fieldLogGrid');
+
+            if (fieldLogs.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-3xl border-2 border-dashed border-[#0F213E]/20 bg-white/80 p-8 sm:p-10 text-center space-y-3">
+                        <div class="text-3xl">☕</div>
+                        <h3 class="font-display text-lg font-extrabold text-[#0F213E]">
+                            ${currentLang === 'tr' ? 'Saha Defterimiz Yeni Açıldı!' : 'Our Field Notebook Just Opened!'}
+                        </h3>
+                        <p class="text-sm text-[#0F213E]/75 max-w-md mx-auto font-medium">
+                            ${currentLang === 'tr'
+                                ? 'Kampüste yüz yüze konuştuğumuz ilk arkadaşlarımızın sohbet notlarını birazdan buraya eklemeye başlıyoruz. Masamıza gelip ilk yankıyı sen başlatabilirsin!'
+                                : 'We are logging the very first face-to-face conversations from campus right here. Swing by our table to start the first echo!'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
             const sortMode = document.getElementById('logSort').value;
             const sorted = [...fieldLogs].sort((a, b) => {
                 if (sortMode === 'echoes') return b.echoes - a.echoes;
                 return b.timestamp - a.timestamp;
             });
 
-            const grid = document.getElementById('fieldLogGrid');
             grid.innerHTML = sorted.map(log => {
                 const location = currentLang === 'tr' ? log.locationTr : log.locationEn;
                 const date = currentLang === 'tr' ? log.dateTr : log.dateEn;
@@ -1114,7 +1033,6 @@
             }).join('');
         }
 
-        // ==================== CAMPUS HOTSPOTS ====================
         function selectZone(index) {
             activeZoneIndex = index;
             renderZoneSection();
@@ -1151,8 +1069,8 @@
                             <h3 class="font-display text-xl font-extrabold text-[#0F213E]">${zoneName}</h3>
                             <p class="text-xs font-bold text-[#6D1D17]">
                                 ${currentLang === 'tr'
-                                    ? `Burada ${active.talksCount} arkadaşımızla yüz yüze konuştuk`
-                                    : `Spoke face-to-face with ${active.talksCount} students here`}
+                                    ? 'Bu noktada yüz yüze sohbetlerimiz sürüyor'
+                                    : 'Face-to-face chats ongoing at this spot'}
                             </p>
                         </div>
                     </div>
@@ -1164,7 +1082,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="rounded-2xl bg-white p-5 border border-[#E5E0D8]">
                         <div class="text-xs font-extrabold uppercase tracking-wider text-[#2B4C9B] mb-2">
-                            ${currentLang === 'tr' ? '1. Sahada Dinlediğimiz Ortak Dert' : '1. What We Heard Face-to-Face'}
+                            ${currentLang === 'tr' ? '1. Kampüste Öne Çıkan Ortak Başlık' : '1. Key Topic Around Campus'}
                         </div>
                         <p class="text-sm sm:text-base font-medium text-[#0F213E] leading-relaxed">${issue}</p>
                     </div>
@@ -1178,7 +1096,6 @@
             `;
         }
 
-        // ==================== MODALS & FORM SUBMISSIONS ====================
         function openModal(id) {
             const modal = document.getElementById(id);
             modal.classList.remove('hidden');
@@ -1207,9 +1124,6 @@
                 time: "Bugün",
                 topic: topic
             });
-
-            const talkStat = document.getElementById('statTalks');
-            talkStat.textContent = parseInt(talkStat.textContent, 10) + 1;
 
             closeModal('meetupModal');
             e.target.reset();
@@ -1318,11 +1232,7 @@
             };
 
             fieldLogs.unshift(newEntry);
-
-            const talkStat = document.getElementById('statTalks');
-            const echoStat = document.getElementById('statEchoes');
-            talkStat.textContent = parseInt(talkStat.textContent, 10) + people;
-            echoStat.textContent = parseInt(echoStat.textContent, 10) + 1;
+            recalculateStats();
 
             closeModal('teamAdminModal');
             e.target.reset();
